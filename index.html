@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подбор программ обучения — заявка</title>
+<style>
+  :root{
+    --ink:#0E3350; --ink2:#1B5075; --paper:#F5F7F8; --card:#fff;
+    --teal:#0E7C86; --teal-br:#45C4C9; --line:#DDE4E7;
+    --text:#12222B; --muted:#5D6E77; --ok:#12704E; --okbg:#E2F4EC;
+    --brand:#2172B0; --brand-br:#5BA7E0; --brand-bg:#E8F2FB;
+    --accent:#C97318; --accent-strong:#A85F10; --accent-bg:#FDF2E4; --accent-ink:#8A4E0A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+  header{background:var(--ink);color:#fff;padding:24px 20px 0;position:sticky;top:0;z-index:30;
+    box-shadow:0 2px 14px rgba(12,40,56,.18)}
+  .wrap{max-width:1100px;margin:0 auto}
+  .brow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-br);font-weight:700;margin-bottom:5px}
+  h1{font-size:24px;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+  .hleft .sub{color:#9FBAC6;font-size:13.5px;margin-bottom:14px;max-width:520px}
+
+  /* компактная шапка при прокрутке: сворачиваем h1 + .sub + контакты, оставляем .brow и вкладки */
+  .hgroup{display:flex;gap:28px;align-items:flex-start;
+    overflow:hidden;max-height:260px;opacity:1;transition:max-height .18s ease, opacity .18s ease}
+  header.compact .hgroup{max-height:0;opacity:0}
+  @media (prefers-reduced-motion: reduce){ .hgroup{transition:none} }
+  .hleft{flex:1 1 auto;min-width:0}
+  /* контакты в шапке (не ссылки) */
+  .hcontacts{flex:0 0 auto;text-align:right}
+  .hcName{font-size:15px;font-weight:700;color:#fff}
+  .hcRole{font-size:12.5px;color:#9FBAC6;margin-top:1px}
+  .hcPhone{font-size:19px;font-weight:700;color:var(--teal-br);letter-spacing:.02em}
+  /* телефон и значки мессенджеров — в одной строке */
+  .hcPhoneRow{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:9px}
+  .hcMsg{display:flex;align-items:center;gap:8px}
+  .hcMsgBtn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.10);
+    display:flex;align-items:center;justify-content:center;transition:background .13s}
+  .hcMsgBtn:hover{background:rgba(255,255,255,0.18)}
+  .hcMsgIco{width:16px;height:16px;display:block;color:var(--teal-br)}
+  .hcMail{font-size:14px;color:#9FBAC6;margin-top:2px}
+
+  /* строка охвата услуг (блок А) */
+  .reach{font-size:13.5px;color:var(--teal-br);font-weight:600;margin-top:6px;line-height:1.55}
+
+  .tabs{display:flex;gap:2px}
+  .tab{background:transparent;border:0;border-bottom:3px solid transparent;color:#9FBAC6;
+    padding:11px 18px;font-size:14.5px;cursor:pointer;font-family:inherit;font-weight:600;transition:.13s}
+  .tab:hover{color:#fff}
+  .tab.on{color:#fff;border-bottom-color:var(--brand-br)}
+  .tab .badge{display:inline-block;background:var(--teal-br);color:var(--ink);border-radius:100px;
+    font-size:11.5px;font-weight:700;padding:1px 8px;margin-left:6px;min-width:20px;text-align:center}
+  .tab:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+
+  main{max-width:1100px;margin:0 auto;padding:20px 20px 70px}
+
+  .searchHead{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .searchWrap{position:relative;margin-bottom:10px}
+  .search{width:100%;height:54px;padding:0 46px 0 48px;font-size:17px;border:2px solid var(--brand);
+    border-radius:26px;font-family:inherit;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%232172B0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat left 18px center;
+    background-size:20px 20px}
+  .search:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-bg)}
+  .searchClear{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;
+    border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:21px;line-height:1;
+    cursor:pointer;padding:0;display:none;align-items:center;justify-content:center}
+  .searchClear:hover{color:var(--ink)}
+  .searchClear.show{display:inline-flex}
+  .exwrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:18px}
+  .exlbl{font-size:12.5px;color:var(--muted);margin-right:2px}
+  .chip{min-height:36px;display:inline-flex;align-items:center}
+
+  .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    font-weight:700;margin:0 0 8px}
+
+  .secs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+  .sec{background:#fff;border:1px solid var(--line);border-radius:7px;padding:11px 15px;
+    cursor:pointer;font-family:inherit;font-size:14px;text-align:left;transition:.13s;color:var(--text)}
+  .sec:hover{border-color:var(--teal-br)}
+  .sec.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .sec small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .sec small.secHint{font-size:11px;margin-top:1px}
+  .sec.on small{color:#EAF3FD}
+  .sec:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .groups{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+  .grp{background:#EDF3F5;border:1px solid #DCE7EA;border-radius:100px;padding:6px 14px;
+    cursor:pointer;font-family:inherit;font-size:13px;color:var(--ink2);transition:.13s}
+  .grp:hover{border-color:var(--teal-br)}
+  .grp.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .grp .c{opacity:.65;font-size:11.5px;margin-left:4px}
+  .grp:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .subs{display:flex;flex-wrap:wrap;gap:6px;margin:-10px 0 20px 2px}
+  .sub{background:#fff;border:1px solid #DCE7EA;border-radius:6px;padding:5px 13px;
+    cursor:pointer;font-family:inherit;font-size:12.5px;color:var(--ink2);transition:.13s}
+  .sub:hover{border-color:var(--teal-br)}
+  .sub.on{background:#E6F5F6;border-color:var(--teal);color:#0A5F67;font-weight:600}
+  .sub .c{opacity:.6;font-size:11px;margin-left:5px}
+  .sub:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .prog{background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:7px;
+    padding:12px 14px;display:flex;gap:12px;align-items:flex-start;transition:.12s}
+  .prog:hover{border-color:#B6D5DB}
+  .prog.picked{border-color:var(--brand);background:var(--brand-bg)}
+  .prog input[type=checkbox]{width:19px;height:19px;margin:2px 0 0;accent-color:var(--teal);cursor:pointer;flex:0 0 auto}
+  .prog .info{flex:1;min-width:0}
+  .prog .th{display:flex;align-items:baseline;gap:8px}
+  .prog .t{font-size:16px;font-weight:500;line-height:1.4;cursor:pointer}
+  .sbadge{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:5px;
+    border:1px solid;white-space:nowrap;line-height:1.1}
+  /* плашка «Часто заказывают» — у программ с заполненным «топ» */
+  .topmark{flex:0 0 auto;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:5px;
+    border:1px solid #F0D6AC;white-space:nowrap;line-height:1.1;
+    background:var(--accent-bg);color:var(--accent-ink)}
+  .prog .m{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+  .progpath{margin-top:4px;font-size:12px;color:var(--muted)}
+  .pill{font-size:11.5px;padding:2px 8px;border-radius:4px;background:#EDF3F5;color:var(--ink2);border:1px solid #DCE7EA}
+  .pill.h{background:var(--brand-bg);border-color:#BCD9F0;color:#1A5A8E;font-weight:600}
+  .pill.days{font-size:11px;color:var(--muted)}
+  .hsel{font-size:11.5px;padding:2px 22px 2px 8px;border-radius:4px;background:var(--brand-bg);
+    border:1px solid #BCD9F0;color:#1A5A8E;font-weight:600;font-family:inherit;cursor:pointer;
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%231A5A8E' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 6px center;background-size:10px}
+  .hsel:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .rsel{font-size:11.5px;padding:7px 22px 7px 9px;border-radius:5px;background:#fff;
+    border:1px solid var(--line);color:var(--text);font-family:inherit;cursor:pointer;
+    appearance:none;-webkit-appearance:none;width:100%;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23555' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;background-size:10px}
+  .rsel:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .warnbar{background:#FFF4E0;border:1px solid #E8C48A;color:#7A4E0B;border-radius:7px;
+    padding:11px 15px;margin-bottom:14px;font-size:13.5px;line-height:1.5}
+  .savedot{display:inline-block;font-size:12px;color:#7FA9A2;margin-left:2px;white-space:nowrap}
+  .hsel.need{background-color:var(--accent-bg);border-color:#F0D6AC;color:var(--accent-ink);
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%238A4E0A' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+  .qty{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+  .qty label{font-size:11.5px;color:var(--muted)}
+  .qty input{width:58px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;
+    font-family:inherit;font-size:14px;text-align:center}
+  .qty input:focus{outline:2px solid var(--teal-br);outline-offset:1px;border-color:transparent}
+
+  .grpTitle{font-size:16px;font-weight:700;margin:22px 0 10px;color:var(--ink);
+    padding-bottom:7px;border-bottom:2px solid var(--line)}
+
+  /* строка пути (хлебные крошки) над заголовком направления */
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;font-size:13.5px;color:var(--muted);margin:0 0 14px}
+  .crumbsBottom{justify-content:center;margin:24px 0 0;padding:0;border-top:none}
+  .crumbs .crumb{display:inline-flex;align-items:center;min-height:36px;padding:0 4px;background:none;border:none;
+    font-family:inherit;font-size:13.5px;color:var(--teal);cursor:pointer}
+  .crumbs .crumb:hover{text-decoration:underline}
+  .crumbs .crumb:focus-visible{outline:2px solid var(--teal);outline-offset:1px;border-radius:4px}
+  /* верхняя кнопка возврата «← Все разделы» */
+  .crumbs .crumbHome{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:8px;
+    padding:9px 15px;min-height:40px;font-size:14px;font-weight:600;color:var(--brand);margin-right:10px}
+  .crumbs .crumbHome:hover{border-color:var(--brand);background:var(--brand-bg);text-decoration:none}
+  /* нижняя кнопка возврата — во всю ширину */
+  .crumbsBottom .crumbUp{width:100%;justify-content:center;min-height:52px;background:#fff;
+    border:1px solid var(--line);border-radius:8px;font-size:15px;font-weight:600;color:var(--brand);padding:0 16px}
+  .crumbsBottom .crumbUp:hover{border-color:var(--brand);background:var(--brand-bg);text-decoration:none}
+  .crumbs .crumbCur{display:inline-flex;align-items:center;min-height:36px;padding:0 4px;color:var(--ink);font-weight:600}
+  .crumbs .crumbSep{color:var(--muted);padding:0 2px}
+
+  .empty{text-align:center;padding:44px 20px;color:var(--muted);background:#fff;
+    border:1px dashed var(--line);border-radius:8px}
+
+  /* выбранное */
+  .sumbar{background:var(--ink);color:#fff;border-radius:9px;padding:16px 18px;
+    display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-bottom:18px}
+  .sumbar .n{font-size:24px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+  .sumbar .l{font-size:11.5px;color:#9FBAC6;margin-top:3px}
+  .sumbar .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{background:var(--teal-br);color:var(--ink);border:0;border-radius:7px;padding:11px 17px;
+    font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.13s}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid #2A5666}
+  .btn.ghost:hover{border-color:var(--teal-br)}
+  .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  /* главное действие — единственное тёплое пятно на панели.
+     Фон -strong (текст лежит поверх → контраст 4.87:1), рамка ярким --accent, чтобы не сливалась с тёмной панелью. */
+  #dlw{background:var(--accent-strong);color:#fff;border:1px solid #C97318}
+  #dlw:hover{background:#8F4E0B}   /* контраст 6.44:1 */
+
+  .selrow{background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);
+    border-radius:6px;padding:12px 14px;margin-bottom:7px;display:flex;gap:12px;align-items:flex-start}
+  .selrow .info{flex:1;min-width:0}
+  .selrow .t{font-size:14.5px;line-height:1.4}
+  .del{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:5px;
+    width:30px;height:30px;cursor:pointer;font-size:16px;line-height:1;flex:0 0 auto;font-family:inherit}
+  .del:hover{border-color:#C77;color:#C33}
+
+  .note{background:#fff;border:1px solid var(--line);border-radius:8px;padding:15px 17px;
+    font-size:13.5px;color:var(--muted);margin-top:22px}
+  .note b{color:var(--ink)}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .fields input{padding:11px 13px;border:1px solid var(--line);border-radius:7px;
+    font-family:inherit;font-size:14.5px;background:#fff;width:100%}
+  .fields input:focus{outline:2px solid var(--teal-br);outline-offset:1px;border-color:transparent}
+
+  footer{max-width:1100px;margin:0 auto;padding:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13px}
+  footer b{color:var(--ink)}
+
+  /* блок «не нашли нужное» (блок Б) */
+  .notfound{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+  .nfTitle{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 6px}
+  .nfText{font-size:15px;color:var(--text);margin:0;max-width:640px}
+  .nfText b{font-weight:600;color:var(--ink)}
+
+  /* призыв сохранить и переслать (блок В) */
+  .fsave{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:12px;padding-bottom:12px;
+    border-bottom:1px solid var(--line)}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);
+    background:var(--ink);color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;
+    box-shadow:0 6px 24px rgba(12,40,56,.3);opacity:0;transition:.25s;z-index:60;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* плавающая кнопка «Наверх» */
+  .toTop{position:fixed;right:24px;bottom:24px;z-index:50;width:52px;height:52px;border:none;border-radius:50%;
+    background:var(--ink);color:#fff;font-size:22px;line-height:1;cursor:pointer;
+    box-shadow:0 6px 20px rgba(12,40,56,.28);
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease}
+  .toTop.show{opacity:1;transform:translateY(0);pointer-events:auto}
+  .toTop:hover{background:var(--ink2)}
+  @media print{ .toTop{display:none!important} }
+  @media (max-width:480px){ .toTop{width:46px;height:46px;right:16px;bottom:16px} }
+
+  @media (max-width:700px){
+    .fields{grid-template-columns:1fr}
+    .prog{flex-wrap:wrap}
+    .qty{width:100%;justify-content:flex-end}
+    h1{font-size:20px}
+    .sumbar .acts{width:100%;margin-left:0}
+  }
+  @media print{
+    header .tabs,.secs,.groups,.search,.acts,.del,footer,.notfound{display:none!important}
+    header .hgroup{max-height:none!important;opacity:1!important}   /* на печать сворачивание не влияет */
+    body{background:#fff}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ---- слушатели и заявка ---- */
+  .pill.cat{background:#0C2838;border-color:#0C2838;color:#fff;font-weight:700}
+  .hint{background:#FBEDE9;border:1px solid #F2C9BC;border-radius:7px;padding:10px 13px;
+    font-size:13px;color:#A83B22;margin-bottom:12px}
+  .hint b{color:#8A2E18}
+
+  .fields.org{grid-template-columns:1fr 1fr 1fr}
+  .fields .wide{grid-column:1 / -1}
+
+  .pcard{background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);
+    border-radius:7px;padding:13px 15px;margin-bottom:10px}
+  .pcard.otc{border-left-color:#A83B22;background:#FBEDE9}
+  /* карточка услуги (раздел kons) — рамка и фон в цветах раздела */
+  .pcard.konsc{border-left-color:#DDD0BE;background:#F3EEE8}
+  .svcfields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2px}
+  .svcfield{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .svclbl{font-size:12.5px;color:var(--ink);font-weight:600}
+  .svchint{font-size:11.5px;color:var(--muted)}
+  .sf{padding:9px 11px;border:1px solid var(--line);border-radius:6px;font-family:inherit;
+    font-size:14px;background:#fff;width:100%;min-width:0}
+  .sf:focus{outline:2px solid var(--teal-br);outline-offset:1px;border-color:transparent}
+  .svcta{resize:vertical;min-height:54px;line-height:1.4}
+  /* та же подсветка обязательного поля, что и у незаполненных часов (.hsel.need) */
+  .sf.need{background-color:var(--accent-bg);border-color:#F0D6AC;color:var(--accent-ink)}
+  @media (max-width:700px){ .svcfields{grid-template-columns:1fr} }
+  .phead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+  .ptitle{flex:1;min-width:0;font-size:14.5px;line-height:1.4;font-weight:600;color:var(--ink)}
+  .ptitle .m{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px;font-weight:400}
+
+  .phdr,.prow{display:grid;gap:6px;align-items:center;
+    grid-template-columns:26px 1.6fr .9fr 1fr 1.4fr 30px}
+  .phdr.ot,.prow.ot{grid-template-columns:26px 1.35fr .8fr .95fr 1.05fr 1.35fr 30px}
+  .phdr.rab,.prow.rab{grid-template-columns:26px 1.35fr .8fr .95fr 1.15fr .75fr 30px}
+  .phdr{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+    font-weight:700;padding:0 0 5px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .prow{margin-bottom:6px}
+  .pn{font-size:12.5px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+  .pf{padding:8px 9px;border:1px solid var(--line);border-radius:5px;
+    font-family:inherit;font-size:13.5px;background:#fff;width:100%;min-width:0}
+  .pf:focus{outline:2px solid var(--teal-br);outline-offset:1px;border-color:transparent}
+  .pf:placeholder-shown{background:#FCFDFD}
+  .del.sm{width:26px;height:26px;font-size:14px}
+  .addp{margin-top:4px;background:transparent;border:1px dashed var(--line);color:var(--teal);
+    border-radius:6px;padding:7px 13px;font-family:inherit;font-size:13px;cursor:pointer;font-weight:600}
+  .addp:hover{border-color:var(--teal);background:#F7FCFC}
+
+  /* фильтр внутри длинного направления */
+  .gfilterRow{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+  .gfilter{flex:1 1 260px;min-width:0;padding:9px 12px;font-size:14px;border:1px solid var(--line);
+    border-radius:8px;background:#fff;font-family:inherit}
+  .gfilter:focus{outline:none;border-color:var(--teal)}
+  .gfcount{font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+  /* «показать ещё» — стиль как у .addp, но во всю ширину */
+  .moreWrap{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .moreBtn{display:block;width:100%;min-height:44px;background:transparent;border:1px dashed var(--line);color:var(--teal);
+    border-radius:6px;padding:7px 13px;font-family:inherit;font-size:15px;cursor:pointer;font-weight:600}
+  .moreBtn:hover{border-color:var(--teal);background:#F7FCFC}
+  .moreAll{align-self:center;background:none;border:none;color:var(--muted);font-family:inherit;font-size:13px;
+    cursor:pointer;text-decoration:underline;padding:2px 6px}
+  .moreHint{align-self:center;color:var(--muted);font-size:13px;text-align:center}
+  .moreAll:hover{color:var(--teal)}
+
+  .manrow{background:#fff;border:1px solid var(--line);border-radius:6px;
+    padding:10px 14px;margin-bottom:6px;font-size:13.5px}
+  .manrow ul{margin:5px 0 0;padding-left:20px;color:var(--muted)}
+  .manrow li{margin:2px 0}
+
+  /* ---- инструкция ---- */
+  .help{max-width:820px;font-size:16px;line-height:1.62}
+  .help .htop{background:var(--ink);color:#fff;border-radius:10px;padding:26px 28px;margin-bottom:26px}
+  .help .htop h2{font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em;
+    text-transform:uppercase;font-weight:800}
+  .help .htop p{margin:0;color:#B9D0D9;font-size:15.5px}
+
+  .step{background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:20px 22px 18px;margin-bottom:14px;position:relative}
+  .step h3{margin:0 0 10px;font-size:21px;line-height:1.2;color:var(--ink);
+    text-transform:uppercase;letter-spacing:.01em;font-weight:800}
+  .step h3 .num{display:inline-block;background:var(--teal);color:#fff;border-radius:8px;
+    min-width:36px;height:36px;line-height:36px;text-align:center;font-size:19px;
+    margin-right:11px;vertical-align:-7px}
+  .step p{margin:0 0 9px}
+  .step ul{margin:0 0 9px;padding-left:22px}
+  .step li{margin:5px 0}
+  .step:last-child{margin-bottom:0}
+
+  .kbox{border-radius:10px;padding:20px 22px;margin:22px 0 14px}
+  .kbox h3{margin:0 0 10px;font-size:21px;text-transform:uppercase;font-weight:800;line-height:1.2}
+  .kbox.green{background:#E8F6F0;border:1px solid #B9E0D0}
+  .kbox.green h3{color:#0B5638}
+  .kbox.orange{background:#FDF1E9;border:1px solid #F2CDB2}
+  .kbox.orange h3{color:#8C3D12}
+  .kbox p{margin:0 0 9px}
+  .kbox ul{margin:0 0 9px;padding-left:22px}
+  .kbox li{margin:5px 0}
+  .kbox :last-child{margin-bottom:0}
+
+  .help .ex{background:#F5F7F8;border-left:3px solid var(--teal-br);border-radius:0 7px 7px 0;
+    padding:13px 16px;margin:11px 0;font-size:15px}
+  .help .ex b{color:var(--ink)}
+  .help .faq{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+  .help .faq .q{font-weight:700;color:var(--ink);margin-bottom:4px;font-size:16.5px}
+  .help .faq .a{color:var(--muted);margin-bottom:16px}
+  .help .go{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:13px 22px;
+    font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:6px}
+  .help .go:hover{filter:brightness(1.08)}
+  .help kbd{background:#EDF3F5;border:1px solid #DCE7EA;border-radius:4px;padding:2px 7px;
+    font-family:inherit;font-size:14px;font-weight:600;color:var(--ink2)}
+
+  /* раскрывающиеся блоки инструкции: свой знак +/− вместо треугольника */
+  .help details{margin:0}
+  .help summary{list-style:none;cursor:pointer;position:relative;display:flex;align-items:center;
+    min-height:44px;padding:10px 0 10px 30px}
+  .help summary::-webkit-details-marker{display:none}
+  .help summary::before{content:"+";position:absolute;left:0;top:50%;transform:translateY(-50%);
+    color:var(--brand);font-weight:700;font-size:22px;line-height:1;width:20px;text-align:center}
+  .help details[open]>summary::before{content:"\2212"}   /* − минус */
+  .help summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+  /* «Подробнее» внутри шага */
+  .step details.more{margin-top:8px;border-top:1px solid var(--line)}
+  .step details.more>summary{color:var(--brand);font-weight:600;font-size:15px}
+  .step details.more>:not(summary){padding-left:30px}
+  .step details.more>:last-child{margin-bottom:2px}
+  /* Автозаполнение / Охрана труда — целиком в details */
+  .help details.kbox{padding:6px 22px 8px}
+  .help details.kbox>summary{font-size:20px;font-weight:800;line-height:1.25;padding-left:32px}
+  .help details.kbox>summary::before{font-size:24px}
+  .help details.kbox.green>summary{color:#0B5638}
+  .help details.kbox.orange>summary{color:#8C3D12}
+  .help details.kbox .kbody{padding:2px 0 8px 32px}
+  .help details.kbox .kbody>:last-child{margin-bottom:0}
+  /* частые вопросы: каждый вопрос — свой details */
+  .help .faq details.qa{border-bottom:1px solid var(--line)}
+  .help .faq details.qa>summary{font-weight:700;color:var(--ink);font-size:16.5px}
+  .help .faq details.qa .a{color:var(--muted);margin:0;padding:0 0 14px 30px}
+
+  @media (max-width:820px){
+    .hgroup{flex-direction:column;gap:14px;max-height:420px}
+    .hcontacts{order:-1;text-align:left}
+    .hcPhoneRow{justify-content:flex-start}
+    .fields.org{grid-template-columns:1fr}
+    .phdr{display:none}
+    .prow,.prow.ot,.prow.rab{grid-template-columns:1fr;gap:5px;padding:11px;border:1px solid var(--line);
+      border-radius:6px;background:#FAFCFC;margin-bottom:9px}
+    .pn{text-align:left;font-weight:700;color:var(--ink)}
+    .help{font-size:15.5px}
+    .help .htop h2{font-size:23px}
+    .step h3,.kbox h3{font-size:18px}
+  }
+  @media print{
+    .addp,.hint{display:none!important}
+    .pcard{break-inside:avoid}
+  }
+
+  /* ---- Плитки по подразделениям (верхний слой навигации) ---- */
+  #tilesWrap{margin-bottom:18px}
+  .tilesHead{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 8px}
+  #tilesFirst{margin-bottom:6px}
+  /* строка возврата над дочерними плитками */
+  #tilesBack{margin-bottom:12px}
+  #tilesBack:empty{margin-bottom:0}
+  .tilesBackRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .tilesBackBtn{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:8px;
+    padding:9px 15px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;color:var(--brand);cursor:pointer}
+  .tilesBackBtn:hover{border-color:var(--brand);background:var(--brand-bg)}
+  .tilesBackBtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .tilesParentName{font-size:17px;font-weight:700;color:var(--ink)}
+  #tilesGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px}
+  .tile{display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left;
+    width:100%;min-height:68px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    cursor:pointer;font-family:inherit;transition:.13s}
+  .tile:hover{border-color:var(--teal-br)}
+  .tileIco{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.13s}
+  .tileIco svg{width:22px;height:22px;display:block}
+  .tile:hover .tileIco{filter:brightness(.94)}   /* круг слегка темнеет */
+  .tileTxt{display:flex;flex-direction:column;min-width:0}
+  .tile .tileName{font-size:15px;line-height:1.25;font-weight:600;color:var(--ink)}
+  .tile .tileCnt{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .tile:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  /* первая плитка — тёмная «главная», значок белый, справа стрелка */
+  .tile.tileFirst{background:var(--ink);border:none;min-height:76px;padding:14px 18px}
+  .tile.tileFirst:hover{background:#1B5075}
+  .tile.tileFirst .tileTxt{flex:1;min-width:0}
+  .tile.tileFirst .tileName{font-size:17px;font-weight:700;color:#fff}
+  .tile.tileFirst .tileCnt{font-size:13.5px;color:#9FBAC6}
+  .tileFirstHint{font-size:13.5px;color:#9FBAC6;margin-top:4px;max-width:560px}
+  .tile.tileFirst .tileIco{width:44px;height:44px;background:rgba(255,255,255,0.16);color:#fff}
+  .tile.tileFirst .tileIco svg{width:22px;height:22px}
+  .tileArrow{flex:0 0 auto;font-size:22px;color:var(--brand-br);line-height:1;transition:transform .13s}
+  .tile.tileFirst:hover .tileArrow{transform:translateX(3px)}
+  .tile.tileFirst.on{background:var(--brand)}
+  .tile.tileFirst.on .tileArrow{color:#fff}
+  .tile.tileFirst.on .tileIco{background:rgba(255,255,255,0.2)}
+  .tile.on{background:var(--ink);border-color:var(--ink)}
+  .tile.on .tileName,.tile.on .tileCnt{color:#fff}
+  .tileBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .tileBar .tileBarInfo{font-size:15px;color:var(--ink2)}
+  /* переключатель «Листать весь каталог по разделам» — запасной путь под плитками */
+  .catToggle{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:4px;
+    background:transparent;border:0;padding:6px 2px;font-family:inherit;font-size:13.5px;
+    color:var(--muted);cursor:pointer;text-align:left}
+  .catToggle:hover{color:var(--ink2)}
+  .catToggleArrow{flex:0 0 auto;width:15px;height:15px;transition:transform .15s}
+  .catToggle.on .catToggleArrow{transform:rotate(90deg)}
+  .catToggle:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+  @media (max-width:700px){ #tilesGrid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:480px){
+    .hcPhone{font-size:17px}
+    .hcMsgBtn{width:30px;height:30px}
+    .hcMsgIco{width:16px;height:16px}
+    #tilesGrid{grid-template-columns:1fr;gap:10px}
+    .tileArrow{display:none}
+    /* до 480px — одна колонка; возвращаем прежние (не ужатые) размеры, мельчить нельзя */
+    .tile{min-height:74px;padding:12px 16px;gap:14px}
+    .tileIco{width:46px;height:46px}
+    .tileIco svg{width:24px;height:24px}
+    .tile .tileName{font-size:15px;line-height:1.5}
+    .tile .tileCnt{font-size:12.5px;margin-top:3px}
+    .tile.tileFirst{min-height:84px;padding:18px 22px}
+    .tile.tileFirst .tileName{font-size:17px}
+    .tile.tileFirst .tileIco{width:48px;height:48px}
+    .tile.tileFirst .tileIco svg{width:24px;height:24px}
+  }
+
+</style>
+</head>
+<body>
+
+<!-- набор значков плиток (встроенный SVG, без интернета) -->
+<svg style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="ic-shieldcheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="ic-helmet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 14.5h16"/><path d="M6.5 14.5a5.5 5.5 0 0 1 11 0"/><path d="M9.5 9.4v5.1M14.5 9.4v5.1"/></symbol>
+  <symbol id="ic-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 5h4v5h5v4h-5v5h-4v-5H5v-4h5z"/></symbol>
+  <symbol id="ic-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 3h6"/><path d="M10 3v6L5.5 18.5A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-2.5L14 9V3"/><path d="M8.3 14h7.4"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-1.8-1.2-4-1.5-6-1.5V18c2 0 4.2.3 6 1.5c1.8-1.2 4-1.5 6-1.5V4.5c-2 0-4.2.3-6 1.5z"/><path d="M12 6v13.5"/></symbol>
+  <symbol id="ic-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19c0-7 5-13 14-14c1 9-5 15-14 14z"/><path d="M9 15c2-3 4-5 8-7"/></symbol>
+  <symbol id="ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-9c-.5 2-1.4 3-1 5c-1-1-1.5-2.5-1-4C9 9 6 11 6 15a6 6 0 0 0 6 6z"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z"/></symbol>
+  <symbol id="ic-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 2L5 13h6l-1 9 9-12h-6z"/></symbol>
+  <symbol id="ic-crane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 21h6"/><path d="M7 21V5h12"/><path d="M7 8l3-3"/><path d="M16 5v4"/><path d="M16 9c0 1.4-1 2-2.1 1.4"/></symbol>
+  <symbol id="ic-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8"/><path d="M12 12l3-3"/><path d="M12 4v1.6M20 12h-1.6M12 20v-1.6M4 12h1.6"/></symbol>
+  <symbol id="ic-consult" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 4h7l3 3v13h-10z"/><path d="M11.5 4v3h3"/><path d="M7 10h5M7 13h4.5M7 16h4"/><path d="M16 14.5l2.1 2.1 2.9-4.4"/></symbol>
+  <symbol id="ic-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 15V6h11v9"/><path d="M14 15V9h3l3 3v3"/><path d="M3 15h17"/><circle cx="7" cy="17.2" r="1.8"/><circle cx="17" cy="17.2" r="1.8"/></symbol>
+  <symbol id="ic-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.3 6.3a2.1 2.1 0 0 1-3-3l6.3-6.3a6 6 0 0 1 7.9-7.9l-3.1 3.1z"/></symbol>
+  <symbol id="ic-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.6M12 18.4V21M21 12h-2.6M5.6 12H3M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9M18.4 18.4l-1.9-1.9M7.5 7.5L5.6 5.6"/></symbol>
+  <symbol id="ic-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></symbol>
+  <symbol id="ic-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M9 12h6M9 15h4"/></symbol>
+  <symbol id="ic-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M9 11h0M12 11h0M15 11h0M9 14h0M12 14h0M15 14h0M9 17h0M12 17h0M15 17h0"/></symbol>
+  <!-- мессенджеры: заливкой (fill), без контура — логотипы узнаются по сплошному силуэту -->
+  <symbol id="ic-tg" viewBox="0 0 24 24" fill="currentColor">
+    <path fill-rule="evenodd" d="M20.8 4.2 3 10.7c-.75.28-.75 1.32 0 1.6l6.6 2.4 2.4 6.4c.28.75 1.25.85 1.7.2l2.5-3.6L20.8 4.2zM9.6 15.7 18.2 7.4 8.3 13.4z"/></symbol>
+  <symbol id="ic-wa" viewBox="0 0 24 24">
+    <g transform="scale(1.5)" fill="currentColor" fill-rule="evenodd">
+    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.033-.248-.015-.347-.049-.099-.445-1.076-.612-1.47-.16-.383-.323-.334-.445-.34l-.386-.006a.74.74 0 0 0-.537.251 2.27 2.27 0 0 0-.706 1.686c0 .995.723 1.957.826 2.091.102.135 1.421 2.169 3.442 3.043.481.208.856.332 1.148.425.483.154.922.132 1.269.08.387-.058 1.171-.479 1.336-.941.165-.462.165-.858.116-.941-.048-.083-.181-.133-.379-.232z"/>
+    </g></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <div class="brow">Подбор программ обучения</div>
+    <div class="hgroup">
+      <div class="hleft">
+        <h1>Отметьте программы, которые вам нужны</h1>
+        <div class="sub">Найдите программы поиском или выберите подразделение, отметьте галочками и скачайте готовую заявку в Word</div>
+        <div class="reach" id="reach"></div>
+      </div>
+      <div class="hcontacts">
+        <div class="hcName"></div>
+        <div class="hcRole">отдел обучения</div>
+        <div class="hcPhoneRow">
+          <div class="hcPhone"></div>
+          <div class="hcMsg">
+            <span class="hcMsgBtn"><svg class="hcMsgIco" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-tg"></use></svg></span>
+            <span class="hcMsgBtn"><svg class="hcMsgIco" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"></use></svg></span>
+          </div>
+        </div>
+        <div class="hcMail"></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab on" id="tabCat">Каталог программ</button>
+      <button class="tab" id="tabSel">Выбранное <span class="badge" id="cnt">0</span></button>
+      <button class="tab" id="tabHelp">Инструкция</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="viewCat">
+    <div class="searchHead">Найдите программу — достаточно одного слова</div>
+    <div class="searchWrap">
+      <input class="search" id="q" type="search" placeholder="Например: электрик" autocomplete="off">
+      <button class="searchClear" id="qClear" type="button" aria-label="Очистить поиск" title="Очистить">×</button>
+    </div>
+    <div class="exwrap" id="exWrap">
+      <span class="exlbl">Например:</span>
+      <button type="button" class="grp chip" data-ex="Охрана труда">Охрана труда</button>
+      <button type="button" class="grp chip" data-ex="Первая помощь">Первая помощь</button>
+      <button type="button" class="grp chip" data-ex="Пожарная безопасность">Пожарная безопасность</button>
+      <button type="button" class="grp chip" data-ex="Противодействие коррупции">Противодействие коррупции</button>
+      <button type="button" class="grp chip" data-ex="Сестринское дело">Сестринское дело</button>
+      <button type="button" class="grp chip" data-ex="Воспитатель">Воспитатель</button>
+      <button type="button" class="grp chip" data-ex="Сварщик">Сварщик</button>
+      <button type="button" class="grp chip" data-ex="Водитель погрузчика">Водитель погрузчика</button>
+    </div>
+    <div id="tilesWrap">
+      <div class="tilesHead">Или выберите подразделение</div>
+      <div id="tilesBack"></div>
+      <div id="tilesFirst"></div>
+      <div id="tilesGrid"></div>
+    </div>
+    <button type="button" id="catToggle" class="catToggle" aria-expanded="false">
+      <svg class="catToggleArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      Листать весь каталог по разделам
+    </button>
+    <div id="catBody"></div>
+    <div class="notfound">
+      <h3 class="nfTitle">Не нашли нужную программу?</h3>
+      <p class="nfText">Каталог покрывает не всё — многие программы мы разрабатываем под конкретный запрос. Напишите или позвоните, подберём и посчитаем: <b id="nfPhone"></b>, <b id="nfMail"></b></p>
+    </div>
+  </div>
+
+  <div id="viewSel" style="display:none"></div>
+
+  <div id="viewHelp" class="help" style="display:none">
+
+    <div class="htop">
+      <h2>Как заполнить заявку на обучение</h2>
+      <p>Пять шагов. Занимает 5–10 минут. Ничего скачивать и устанавливать не нужно — всё делается прямо здесь, в этом файле.</p>
+    </div>
+
+    <button class="go" data-goto="cat">Перейти к каталогу программ</button>
+
+    <div class="step">
+      <h3><span class="num">1</span>Найдите нужные программы</h3>
+      <p>Впишите пару слов в поиск наверху — например «охрана труда» или «сварщик». Или выберите подразделение на плитке. Отметьте нужное галочками, можно из разных разделов.</p>
+      <details class="more"><summary>Подробнее</summary>
+        <p>Откройте вкладку <b>«Каталог программ»</b>. Есть два способа искать:</p>
+        <ul>
+          <li><b>Через поиск.</b> Наверху есть строка поиска — впишите пару слов, и программы найдутся по всему каталогу сразу. Например: <kbd>охрана труда</kbd>, <kbd>коррупц</kbd>, <kbd>сварщик</kbd>, <kbd>первая помощь</kbd>. Достаточно части слова.</li>
+          <li><b>Через разделы.</b> Если хотите пролистать каталог целиком — нажмите строку «Листать весь каталог по разделам» под плитками. Откроется прежняя навигация: сначала раздел, затем направление.</li>
+        </ul>
+        <p>Отметьте галочкой всё, что вам нужно. Можно из разных разделов — они соберутся в одну заявку.</p>
+      </details>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">2</span>Укажите, сколько человек</h3>
+      <p>Справа от программы поставьте, сколько человек направляете. Столько же строк появится для заполнения.</p>
+      <details class="more"><summary>Подробнее</summary>
+        <p>Справа от каждой программы есть поле <b>«чел.»</b>. Поставьте, сколько сотрудников вы направляете на эту программу. Столько же пустых строк появится потом для заполнения данных.</p>
+        <div class="ex"><b>Пример.</b> Вам нужно: 2 человека на противодействие коррупции, 1 на антитеррористическую защищённость и 3 на охрану труда. Отмечаете три программы, ставите 2, 1 и 3.</div>
+        <p>Если ошиблись с количеством — не страшно, потом можно добавить или убрать строки.</p>
+      </details>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">3</span>Заполните данные организации</h3>
+      <p>Перейдите во вкладку «Выбранное» и заполните данные организации — один раз на всю заявку.</p>
+      <details class="more"><summary>Подробнее</summary>
+        <p>Сверху вкладки <b>«Выбранное»</b> заполните организацию — <b>один раз на всю заявку</b>:</p>
+        <ul>
+          <li>Полное наименование</li>
+          <li>Сокращённое наименование</li>
+          <li>ИНН</li>
+          <li>Контактное лицо, телефон, e-mail — это ответственный исполнитель, с ним мы свяжемся по заявке</li>
+        </ul>
+        <p>Сокращённое наименование и ИНН обязательны, если в заявке есть охрана труда — они попадают в реестр Минтруда.</p>
+      </details>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">4</span>Впишите слушателей</h3>
+      <p>Под каждой программой таблица — по строке на человека. Ф.И.О., дата рождения, СНИЛС, образование.</p>
+      <details class="more"><summary>Подробнее</summary>
+        <p>Заполните по строке на каждого человека:</p>
+        <ul>
+          <li><b>Ф.И.О.</b> — полностью, в именительном падеже: Иванов Иван Иванович</li>
+          <li><b>Дата рождения</b> — просто наберите цифры подряд, точки поставятся сами: 12031980 превратится в 12.03.1980</li>
+          <li><b>СНИЛС</b> — так же, наберите 11 цифр подряд, дефисы и пробел проставятся сами</li>
+          <li><b>Образование, квалификация по диплому</b> — что написано в дипломе: «высшее, инженер», «среднее профессиональное, техник»</li>
+        </ul>
+        <p>Нужна ещё строка — кнопка <b>«+ добавить слушателя»</b> под таблицей. Лишняя строка убирается крестиком справа.</p>
+      </details>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">5</span>Скачайте заявку</h3>
+      <p>Нажмите «Скачать заявку (Word)» и отправьте файл нам. Мы посчитаем и пришлём коммерческое предложение.</p>
+      <details class="more"><summary>Подробнее</summary>
+        <p>Кнопка <b>«Скачать заявку (Word)»</b> — вверху вкладки «Выбранное». Сохранится готовый файл <b>.docx</b>, он открывается в обычном Word.</p>
+        <p>Заявка формируется по нашим стандартным бланкам. Если в ней есть и обычное обучение, и охрана труда — в файле будет две части, каждая по своей форме.</p>
+        <p>Готовый файл отправьте на <b id="stepMail"></b> или в мессенджер на <b id="stepPhone"></b>. Мы проверим, уточним сроки и пришлём коммерческое предложение со стоимостью.</p>
+      </details>
+      <button class="go" data-goto="cat">Перейти к каталогу программ</button>
+    </div>
+
+    <details class="kbox green">
+      <summary>Как не вбивать одного человека по десять раз</summary>
+      <div class="kbody">
+        <p>Один и тот же сотрудник часто идёт сразу на несколько программ. Вводить его данные заново каждый раз не нужно.</p>
+        <p>Как только вы вписали человека в первой программе, он запоминается. Дальше в поле Ф.И.О. любой другой программы <b>начните набирать фамилию — появится подсказка</b>. Выберите её, и дата рождения, СНИЛС, должность и образование подставятся сами.</p>
+        <div class="ex"><b>Пример.</b> Сидоров идёт на противодействие коррупции, на антитеррор и на охрану труда. Вы заполняете его полностью один раз — в двух остальных программах выбираете фамилию из подсказки, и всё готово.</div>
+        <p>Внизу вкладки «Выбранное» есть <b>сводка по слушателям</b>: список людей и напротив каждого — все программы, на которые он записан. Удобно проверить себя перед отправкой.</p>
+      </div>
+    </details>
+
+    <details class="kbox orange">
+      <summary>Особый случай: охрана труда</summary>
+      <div class="kbody">
+        <p>Программы обучения по охране труда — категории <b>А</b>, <b>Б</b>, <b>В</b> (все подвиды), <b>ОППП</b> (первая помощь) и <b>СИЗ</b> — оформляются по отдельной форме. Их карточки выделены другим цветом.</p>
+        <p>Для них, кроме Ф.И.О., даты рождения и СНИЛС, нужны ещё два поля:</p>
+        <ul>
+          <li><b>Должность</b> — как в трудовом договоре</li>
+          <li><b>Ф.И.О. в дательном падеже</b> (отвечает на вопрос «кому?»): Иванову Ивану Ивановичу</li>
+        </ul>
+        <p>Дательный падеж <b>подставляется автоматически</b>, как только вы ввели Ф.И.О. Но обязательно посмотрите глазами: редкие и иностранные фамилии программа может просклонять неправильно. Если видите ошибку — просто исправьте в поле руками, дальше оно уже не будет меняться само.</p>
+        <div class="ex"><b>Почему это важно.</b> Данные из этих полей уходят в реестр обученных по охране труда Минтруда. Ошибка в падеже, должности или ИНН — и запись придётся исправлять.</div>
+      </div>
+    </details>
+
+    <div class="kbox green">
+      <h3>Частые вопросы</h3>
+      <div class="faq">
+        <details class="qa"><summary>Можно закрыть файл и вернуться позже?</summary>
+          <div class="a">Да. Всё, что вы заполнили, сохраняется автоматически прямо в браузере — можно закрыть вкладку и вернуться позже, данные будут на месте. Если нужно продолжить на другом компьютере или передать заявку коллеге — нажмите «Сохранить заявку», получится файл, который открывается двойным щелчком уже с вашими данными.</div>
+        </details>
+
+        <details class="qa"><summary>Как передать заполненную заявку коллеге?</summary>
+          <div class="a">Нажмите «Сохранить заявку» во вкладке «Выбранное» — скачается файл. Отправьте его коллеге, он откроет двойным щелчком и увидит всё, что вы заполнили, и сможет дополнить.</div>
+        </details>
+
+        <details class="qa"><summary>Не знаю, какая программа нам нужна</summary>
+          <div class="a">Отметьте то, что кажется близким, и напишите нам — подберём точно. Или позвоните до заполнения: <span id="faqPhone"></span>.</div>
+        </details>
+
+        <details class="qa"><summary>Не знаю СНИЛС или дату рождения сотрудника</summary>
+          <div class="a">Оставьте поле пустым и отправьте как есть. Мы запросим недостающее отдельно. Но для охраны труда СНИЛС обязателен — без него запись в реестр не пройдёт.</div>
+        </details>
+
+        <details class="qa"><summary>В заявке нет стоимости</summary>
+          <div class="a">Так и задумано. Стоимость зависит от количества человек, набора программ и сроков — мы посчитаем и пришлём коммерческое предложение после того, как получим заявку.</div>
+        </details>
+
+        <details class="qa"><summary>Нужно добавить программу, которой нет в каталоге</summary>
+          <div class="a">Напишите её отдельно в письме вместе с заявкой. Каталог покрывает не всё, многие программы мы разрабатываем под конкретный запрос.</div>
+        </details>
+
+        <details class="qa"><summary>Скачался файл, но открывается не в Word</summary>
+          <div class="a">Нажмите на файл правой кнопкой, выберите «Открыть с помощью» и укажите Word. Формат файла — обычный .docx.</div>
+        </details>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fsave">Сохраните этот файл себе — пригодится, когда снова понадобится кого-то обучить. И перешлите коллегам, которые отвечают за обучение в других подразделениях.</div>
+    <b>Демо учебный центр</b><br>
+    <span id="footerContact"></span><br>
+    г. Москва (демо)
+  </div>
+</footer>
+
+<button class="toTop" id="toTop" type="button" aria-label="Наверх">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [{"key":"pp","name":"Профессиональная переподготовка","doc":"Диплом","groups":[{"name":"Кафедра делопроизводства, кадрового дела, HR","items":[{"t":"Делопроизводство","h":"288/520","d":"48/87"},{"t":"Кадровое делопроизводство","h":"288/520","d":"48/87","top":1},{"t":"Специалист по подбору персонала","h":"288/520","d":"48/87","top":3},{"t":"Специалист по развитию и обучению персонала","h":"288/520","d":"48/87","top":3}]}]},{"key":"pk","name":"Повышение квалификации","doc":"Удостоверение","groups":[{"name":"Безопасность","items":[{"t":"Воинский учет и бронирование граждан","h":"72/144","d":"12/24","top":1},{"t":"Мобилизационная подготовка организации","h":"72/144","d":"12/24"},{"t":"Противодействие коррупции в органах государственной и муниципальной власти","h":"72/144","d":"12/24","top":1},{"t":"Противодействие коррупции в сфере образования","h":"72/144","d":"12/24"}]}]},{"key":"obl","name":"Обязательное обучение","doc":"Удостоверение","groups":[{"name":"Обязательно для любой организации","items":[{"t":"Антитеррористическая защищённость объектов (территорий)","h":"72","d":"","top":1},{"t":"Воинский учёт и бронирование граждан в организациях","h":"72","d":"","top":2},{"t":"Противодействие коррупции в организации","h":"72","d":"","top":1},{"t":"Специальная оценка условий труда: организация и проведение","h":"72","d":""}]}]},{"key":"ot","name":"Охрана труда и безопасность","doc":"Удостоверение","groups":[{"name":"Обучение по охране труда (ПП РФ № 2464)","items":[{"t":"Общие вопросы охраны труда и функционирования системы управления охраной труда","h":"16","d":"","ot":true,"cat":"А","top":1},{"t":"Безопасные методы и приемы выполнения работ при воздействии вредных и (или) опасных производственных факторов, источников опасности, идентифицированных в рамках специальной оценки условий труда и оценки профессиональных рисков","h":"16","d":"","ot":true,"cat":"Б"},{"t":"Безопасные методы и приемы выполнения земляных работ","h":"16","d":"","ot":true,"cat":"В1"},{"t":"Безопасные методы и приемы выполнения ремонтных, монтажных и демонтажных работ зданий и сооружений","h":"16","d":"","ot":true,"cat":"В2"}]}]},{"key":"rab","name":"Рабочие специальности (профобучение)","doc":"Свидетельство","groups":[{"name":"Сквозные виды профессиональной деятельности в промышленности","items":[{"t":"Автоклавщик (по типам производств)","h":"","d":"","code":"10013, 10014, 10015","q":"3 - 5"},{"t":"Аккумуляторщик","h":"","d":"","code":"10047","q":"1 - 5"},{"t":"Антикоррозийщик","h":"","d":"","code":"10062","q":"3 - 4"},{"t":"Аппаратчик воздухоразделения","h":"","d":"","code":"10122","q":"2 - 6"}]}]}];
+const MANAGER = {"short": "Учебный центр (демо)", "full": "Учебный центр (демо)", "phone": "+7 900 000-00-00", "email": "demo@example.com"};
+
+// Стартовый раздел каталога — «Охрана труда и безопасность».
+// Задаётся ОДНОЙ константой ниже: поменять стартовый раздел можно правкой
+// только этого ключа. Используется и при загрузке, и при возврате «в начало»
+// (кнопки «← Все разделы» и «← Вернуться ко всем разделам»), чтобы открытие
+// файла и возврат вели в одно и то же место.
+const START_SEC_KEY = "ot";
+// Индекс стартового раздела: ищем ПО КЛЮЧУ (а не по номеру — чтобы настройка
+// не сломалась при изменении порядка разделов); нет такого ключа — первый раздел.
+function startSec(){
+  const i = DATA.findIndex(s => s.key === START_SEC_KEY);
+  return i >= 0 ? i : 0;
+}
+
+let curSec = startSec();
+let curGrp = 0, curSub = "";
+let curTile = null;   // индекс выбранной плитки подразделения или null
+let curChild = null;  // индекс выбранной дочерней плитки (внутри родителя) или null
+const PAGE = 40;                 // сколько программ показываем за раз
+let shownLimit = PAGE;           // сколько сейчас показано в активном списке
+let grpFilter = "";              // текст фильтра внутри направления
+let catOpen = false;             // раскрыта ли навигация по разделам (запасной путь под плитками)
+let SEARCH_HITS = [];            // последние результаты глобального поиска — для «показать ещё»
+const picked = new Map();   // key -> {t,h,d,secKey,secName,grpName,ot,cat,people:[]}
+
+const ORG = {full:"", short:"", inn:"", fio:"", tel:"", mail:""};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const keyOf = (si,gi,ii) => si+"|"+gi+"|"+ii;
+
+// Контакты менеджера — ЕДИНЫЙ источник (const MANAGER задаётся сборкой build.py).
+// Заполняем ими все статичные места на странице; JS-места читают MANAGER напрямую.
+// Так контакты нигде не прописаны руками — меняются только в build.py.
+function applyManager(){
+  if(typeof MANAGER === "undefined" || !MANAGER) return;
+  const set = (sel, val) => { const el = $(sel); if(el) el.textContent = val; };
+  set(".hcName",  MANAGER.short);   // шапка: короткое имя
+  set(".hcPhone", MANAGER.phone);   // шапка: телефон
+  set(".hcMail",  MANAGER.email);   // шапка: почта
+  set("#nfPhone", MANAGER.phone);   // блок «Не нашли программу»
+  set("#nfMail",  MANAGER.email);
+  set("#stepPhone", MANAGER.phone); // шаг 5 инструкции
+  set("#stepMail",  MANAGER.email);
+  set("#faqPhone",  MANAGER.phone); // ответ в частых вопросах
+  set("#footerContact", MANAGER.full + " · " + MANAGER.phone + " · " + MANAGER.email); // подвал
+}
+applyManager();
+
+/* ============================================================
+   СОХРАНЕНИЕ ЧЕРНОВИКА
+   ============================================================ */
+const LS_KEY = "gti_kp_draft_v1";
+const LS_SEEN = "gti_kp_seen_v1";     // отметка, что человек уже открывал файл
+const LS_CATOPEN = "gti_kp_catopen_v1"; // раскрыта ли навигация по разделам
+let lsOK = true;
+try{
+  localStorage.setItem("__t","1"); localStorage.removeItem("__t");
+}catch(e){ lsOK = false; }
+
+// уже открывал файл раньше?  (localStorage недоступен → считаем, что нет — покажем инструкцию)
+function seenBefore(){
+  if(!lsOK) return false;
+  try{ return localStorage.getItem(LS_SEEN) === "1"; }catch(e){ return false; }
+}
+function markSeen(){
+  if(!lsOK) return;
+  try{ localStorage.setItem(LS_SEEN, "1"); }catch(e){}
+}
+
+// навигация по разделам: запоминаем раскрыта/свёрнута
+function loadCatOpen(){
+  if(!lsOK) return false;
+  try{ return localStorage.getItem(LS_CATOPEN) === "1"; }catch(e){ return false; }
+}
+function persistCatOpen(){
+  if(!lsOK) return;
+  try{ localStorage.setItem(LS_CATOPEN, catOpen ? "1" : "0"); }catch(e){}
+}
+// синхронизировать вид переключателя (поворот стрелки) с состоянием
+function syncCatToggle(){
+  const t = $("#catToggle");
+  if(!t) return;
+  t.classList.toggle("on", catOpen);
+  t.setAttribute("aria-expanded", catOpen ? "true" : "false");
+}
+// единая точка смены состояния
+function setCatOpen(open){
+  catOpen = open;
+  persistCatOpen();
+  syncCatToggle();
+}
+
+function snapshot(){
+  const progs = [];
+  picked.forEach((v,k)=>progs.push({k:k, v:v}));
+  return {ver:1, at:new Date().toISOString(), org:ORG, progs:progs};
+}
+function applySnapshot(d){
+  if(!d || !Array.isArray(d.progs)) return false;
+  picked.clear();
+  d.progs.forEach(x=>{
+    const v = x.v || {};
+    if(v.secKey === "kons"){
+      // услуги: слушателей нет, восстанавливаем поля услуги
+      v.people = [];
+      v.svc = Object.assign(newSvc(), v.svc || {});
+    } else {
+      if(!Array.isArray(v.people) || !v.people.length) v.people = [newPerson()];
+      v.people = v.people.map(p=>Object.assign(newPerson(), p||{}));
+    }
+    picked.set(x.k, v);
+  });
+  if(d.org) Object.keys(ORG).forEach(kk=>{ ORG[kk] = d.org[kk] || ""; });
+  return true;
+}
+let saveTimer = null;
+function saveDraft(){
+  if(!lsOK) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{
+      if(!picked.size){ localStorage.removeItem(LS_KEY); return; }
+      localStorage.setItem(LS_KEY, JSON.stringify(snapshot()));
+      const el = document.getElementById("savedAt");
+      if(el){
+        const t = new Date();
+        el.textContent = "черновик сохранён в " +
+          String(t.getHours()).padStart(2,"0") + ":" + String(t.getMinutes()).padStart(2,"0");
+      }
+    }catch(e){ lsOK = false; }
+  }, 400);
+}
+function loadDraft(){
+  if(!lsOK) return false;
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return false;
+    return applySnapshot(JSON.parse(raw));
+  }catch(e){ return false; }
+}
+function clearDraft(){
+  picked.clear();
+  Object.keys(ORG).forEach(kk=>ORG[kk]="");
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  renderSel(); renderCat();
+  toast("Всё очищено");
+}
+/* исходный HTML страницы — снимаем один раз при загрузке */
+const ORIGINAL_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+function saveAsFile(){
+  try{
+    // убираем ранее вшитый черновик, если файл уже был сохранён
+    let html = ORIGINAL_HTML.replace(/<script id="__draft__">[\s\S]*?<\/script>\s*/, "");
+    const payload = JSON.stringify(snapshot()).replace(/</g, "\\u003c");
+    html = html.replace("</head>",
+      '<script id="__draft__">window.__DRAFT__=' + payload + ';<\/script>\n</head>');
+
+    const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+    const d = new Date();
+    const stamp = String(d.getDate()).padStart(2,"0") + "." +
+                  String(d.getMonth()+1).padStart(2,"0") + "." + d.getFullYear();
+    const org = (ORG.short||ORG.full||"").replace(/[\\/:*?"<>|]/g,"").trim().slice(0,40);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Заявка" + (org?(" — "+org):"") + " от " + stamp + ".html";
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+    toast("Заявка сохранена. Откройте файл двойным щелчком, чтобы продолжить");
+  }catch(e){
+    toast("Не удалось сохранить файл. Попробуйте другой браузер");
+  }
+}
+
+function exportDraft(){
+  const blob = new Blob([JSON.stringify(snapshot(),null,1)], {type:"application/json"});
+  const d = new Date();
+  const stamp = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" +
+                String(d.getDate()).padStart(2,"0") + "_" +
+                String(d.getHours()).padStart(2,"0") + "-" + String(d.getMinutes()).padStart(2,"0");
+  const org = (ORG.short||ORG.full||"").replace(/[\\/:*?"<>|]/g,"").trim().slice(0,40);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Черновик заявки" + (org?(" — "+org):"") + " " + stamp + ".json";
+  // .json — служебный формат: файл не для чтения, его надо загружать кнопкой «Загрузить черновик»
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  toast("Черновик сохранён в файл");
+}
+function importDraft(file){
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      if(applySnapshot(JSON.parse(r.result))){
+        saveDraft(); renderSel(); renderCat();
+        toast("Черновик загружен");
+      } else toast("Файл не похож на черновик заявки");
+    }catch(e){ toast("Не удалось прочитать файл черновика"); }
+  };
+  r.onerror = () => toast("Не удалось открыть файл");
+  r.readAsText(file);
+}
+
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2600);
+}
+function updCount(){ $("#cnt").textContent = picked.size; }
+function newPerson(){ return {fio:"", bd:"", snils:"", post:"", dat:"", edu:"", rank:"", datManual:false}; }
+// поля услуги (раздел kons): рабочих мест / площадок / когда проводилась / комментарий
+function newSvc(){ return {places:"", sites:"1", last:"", comment:""}; }
+
+/* разряды: "2 - 4" -> ["2","3","4"], "3" -> ["3"], пусто -> null */
+function rankOpts(q){
+  const s = String(q||"").replace(/разряд\w*/gi,"").trim();
+  const nums = (s.match(/\d+/g)||[]).map(Number);
+  if(!nums.length) return null;
+  const a = Math.min.apply(null,nums), b = Math.max.apply(null,nums);
+  const out = [];
+  for(let i=a;i<=b;i++) out.push(String(i));
+  return out;
+}
+function rankOf(v,p){
+  const o = rankOpts(v.q);
+  if(!o) return "";
+  return p.rank || o[0];          // по умолчанию младший
+}
+
+/* ============================================================
+   СКЛОНЕНИЕ ФИО В ДАТЕЛЬНЫЙ ПАДЕЖ (КОМУ?)
+   ============================================================ */
+const M_NAME_EXC = {"лев":"льву","павел":"павлу","пётр":"петру","петр":"петру","карл":"карлу"};
+const F_NAME_EXC = {"любовь":"любови","нинель":"нинели","рахиль":"рахили","эсфирь":"эсфири"};
+const MALE_A_NAMES = ["никита","илья","кузьма","фома","савва","лука","данила","гаврила","сила","добрыня","мина"];
+
+function cut(s,n,add){ return s.slice(0, s.length-n) + add; }
+function endsAny(s, arr){ return arr.some(e => s.endsWith(e)); }
+
+function detectGender(surname, name, patr){
+  const p = (patr||"").toLowerCase(), s = (surname||"").toLowerCase(), n = (name||"").toLowerCase();
+  if(p.endsWith("вна") || p.endsWith("чна") || p.endsWith("нична")) return "f";
+  if(p.endsWith("ич") || p.endsWith("ыч")) return "m";
+  if(endsAny(s,["ова","ева","ёва","ина","ына","ская","цкая","ая","яя"])) return "f";
+  if(MALE_A_NAMES.includes(n)) return "m";
+  if(n.endsWith("а") || n.endsWith("я")) return "f";
+  return "m";
+}
+
+function datSurname(w, g){
+  if(!w || w.length < 2) return w;
+  const l = w.toLowerCase();
+  if(endsAny(l,["ых","их","аго","ово","ко","о","е","э","и","у","ю"])) return w;
+  if(g === "f"){
+    if(endsAny(l,["ова","ева","ёва","ина","ына"])) return cut(w,1,"ой");
+    if(endsAny(l,["ская","цкая","ная","ая"]))      return cut(w,2,"ой");
+    if(l.endsWith("яя"))                            return cut(w,2,"ей");
+    if(l.endsWith("ия"))                            return cut(w,1,"и");
+    if(l.endsWith("а"))                             return cut(w,1,"е");
+    if(l.endsWith("я"))                             return cut(w,1,"е");
+    return w;
+  }
+  if(endsAny(l,["ов","ев","ёв","ин","ын"])) return w + "у";
+  if(l.endsWith("ый") || l.endsWith("ой"))  return cut(w,2,"ому");
+  if(l.endsWith("ий")) return cut(w,2, (l[l.length-3]==="к" ? "ому" : "ему"));
+  if(l.endsWith("ь")) return cut(w,1,"ю");
+  if(l.endsWith("й")) return cut(w,1,"ю");
+  if(l.endsWith("ия")) return cut(w,1,"и");
+  if(l.endsWith("а"))  return cut(w,1,"е");
+  if(l.endsWith("я"))  return cut(w,1,"е");
+  return w + "у";
+}
+
+function datName(w, g){
+  if(!w) return w;
+  const l = w.toLowerCase();
+  if(g === "m"){
+    if(M_NAME_EXC[l]) return w[0] + M_NAME_EXC[l].slice(1);
+    if(l.endsWith("ий")) return cut(w,1,"ю");
+    if(l.endsWith("й"))  return cut(w,1,"ю");
+    if(l.endsWith("ь"))  return cut(w,1,"ю");
+    if(l.endsWith("ия")) return cut(w,1,"и");
+    if(l.endsWith("а"))  return cut(w,1,"е");
+    if(l.endsWith("я"))  return cut(w,1,"е");
+    return w + "у";
+  }
+  if(F_NAME_EXC[l]) return w[0] + F_NAME_EXC[l].slice(1);
+  if(l.endsWith("ия")) return cut(w,1,"и");
+  if(l.endsWith("ья")) return cut(w,1,"е");
+  if(l.endsWith("а"))  return cut(w,1,"е");
+  if(l.endsWith("я"))  return cut(w,1,"е");
+  if(l.endsWith("ь"))  return cut(w,1,"и");
+  return w;
+}
+
+function datPatr(w, g){
+  if(!w) return w;
+  const l = w.toLowerCase();
+  if(g === "f"){ if(l.endsWith("на")) return cut(w,1,"е"); return w; }
+  if(l.endsWith("ич") || l.endsWith("ыч")) return w + "у";
+  return w;
+}
+
+/* «Иванов Иван Иванович» -> «Иванову Ивану Ивановичу» */
+function toDative(fio){
+  const parts = String(fio||"").trim().split(/\s+/).filter(Boolean);
+  if(!parts.length) return "";
+  const [s, n, p] = [parts[0], parts[1]||"", parts[2]||""];
+  const g = detectGender(s, n, p);
+  return [datSurname(s,g), datName(n,g), datPatr(p,g)].filter(Boolean).join(" ");
+}
+
+/* ============================================================
+   РЕЕСТР ЛЮДЕЙ — автоподстановка по ФИО
+   ============================================================ */
+const normFio = s => String(s||"").trim().toLowerCase().replace(/\s+/g," ").replace(/ё/g,"е");
+
+function registry(){
+  const r = new Map();
+  picked.forEach(v => v.people.forEach(p => {
+    const k = normFio(p.fio);
+    if(!k) return;
+    const cur = r.get(k) || {fio:p.fio, bd:"", snils:"", post:"", dat:"", edu:""};
+    ["bd","snils","post","dat","edu"].forEach(f => { if(!cur[f] && p[f]) cur[f] = p[f]; });
+    r.set(k, cur);
+  }));
+  return r;
+}
+
+/* ============================================================
+   КАТАЛОГ
+   ============================================================ */
+function normQ(x){
+  return String(x).toLowerCase()
+    .replace(/\u00ad/g, "")
+    .replace(/[\u00a0\u2007\u202f\u2009\u2002\u2003]/g, " ")
+    .replace(/\u0451/g, "\u0435")
+    .replace(/[^\u0430-\u044fa-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+const STOP = new Set(["\u0438","\u0432","\u043d\u0430","\u043f\u043e","\u0434\u043b\u044f","\u0441","\u043a","\u043e\u0442","\u043f\u0440\u0438","\u043e\u0431","\u043e","\u0443","\u0437\u0430","\u0438\u0437","\u0438\u043b\u0438","\u0430","\u0436\u0435","\u0442\u043e","\u0447\u0442\u043e",
+  "\u0441\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0438","\u0443\u0447\u0435\u0442\u043e\u043c","\u0443\u0447\u0451\u0442\u043e\u043c","\u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u0439","\u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f\u043c","\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0435","\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0430","\u043e\u0431\u0443\u0447\u0435\u043d\u0438\u0435","\u043e\u0431\u0443\u0447\u0435\u043d\u0438\u044e"]);
+function stem(w){
+  if(/^[0-9]+$/.test(w)) return w;
+  return w.length > 5 ? w.slice(0, w.length - 2) : w;
+}
+function toks(x){
+  return normQ(x).split(" ").filter(w => w.length >= 3 && !STOP.has(w)).map(stem);
+}
+const IDX = [];
+DATA.forEach((s,si)=>s.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>{
+  // название направления + подраздела добавляем в индекс, чтобы «электробезопасность»
+  // находило все программы направления, а не только те, где слово есть в самом названии.
+  // Раздел (s.name) не добавляем — он слишком общий и зашумил бы выдачу.
+  const extra = g.name + (it.sub ? " " + it.sub : "");
+  IDX.push({
+    si:si, gi:gi, ii:ii, it:it, sn:s.name, gn:g.name,
+    n:  normQ(it.t + " " + extra),   // программа + направление + подраздел — для охвата
+    tk: toks(it.t + " " + extra),
+    np: normQ(it.t),                 // только название программы — для более высокого балла
+    tp: toks(it.t)
+  });
+})));
+/* ============================================================
+   ПЛИТКИ ПО ПОДРАЗДЕЛЕНИЯМ
+   Верхний слой навигации над разделами и направлениями.
+   Порядок элементов массива = порядок вывода на экране (не менять).
+   ============================================================ */
+// оттенки кружка-значка плитки: фон круга + цвет значка (менять оттенки — только здесь)
+const TILE_TONE = {
+  red:    {bg:"#FBEDE9", fg:"#A83B22"},
+  crimson:{bg:"#FBE9EC", fg:"#B02A45"},
+  teal:   {bg:"#E1F2F3", fg:"#0A5F67"},
+  purple: {bg:"#F0ECF8", fg:"#55407F"},
+  green:  {bg:"#E9F4EE", fg:"#26663F"},
+  orange: {bg:"#FDEDE3", fg:"#B4471A"},
+  slate:  {bg:"#EEF0F3", fg:"#3A4A5C"},
+  gold:   {bg:"#FDF6E0", fg:"#96700A"},
+  amber:  {bg:"#FDF2E4", fg:"#8A4E0A"},
+  brown:  {bg:"#F3EEE8", fg:"#6B5433"},
+  blue:   {bg:"#E8F2FB", fg:"#1A5A8E"},
+  steel:  {bg:"#EAEEF2", fg:"#2A5A78"}
+};
+const TILES = [
+  { name:"Обязательно любой организации", groups:[["obl",""]], progs:[["pk","Безопасность","Воинский учет и бронирование граждан"],["pk","Безопасность","Мобилизационная подготовка организации"],["pk","Безопасность","Противодействие коррупции в органах государственной и муниципальной власти"],["pk","Безопасность","Противодействие коррупции в сфере образования"]], words:[], icon:"ic-shieldcheck", tone:"first" },
+  { name:"Охрана труда", groups:[["ot","Обучение по охране труда"]], words:[], icon:"ic-helmet", tone:"red" },
+  { name:"Кадры и делопроизводство", groups:[["pp","делопроизводства, кадрового дела"]], words:[], icon:"ic-folder", tone:"blue" },
+  { name:"Безопасность организации", groups:[["pk","Безопасность",null,true]], words:[], icon:"ic-shield", tone:"teal" },
+  { name:"Рабочие профессии", groups:[["rab","Сквозные"]], words:[], icon:"ic-wrench", tone:"slate" }
+];
+
+// правильное склонение: plural(1,f)→f[0] «программа», plural(2,f)→f[1] «программы», plural(5,f)→f[2] «программ»
+function plural(n, forms){
+  const m10 = n % 10, m100 = n % 100;
+  if(m10 === 1 && m100 !== 11) return forms[0];
+  if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return forms[1];
+  return forms[2];
+}
+const PROG = ["программа","программы","программ"];
+
+// отображаемое название направления. DATA не меняем — это только для показа на экране.
+// Справочник «как записано в DATA» → «как показывать». Нужен для раздела «Профессиональная
+// переподготовка», где в DATA стоит родительный падеж («Кафедра автоматизации…»).
+const GRP_LABEL = {
+  "Кафедра автоматизации и информатизации": "Автоматизация и информатизация",
+  "Кафедра безопасности": "Безопасность",
+  "Кафедра делопроизводства, кадрового дела, HR": "Делопроизводство, кадры, HR",
+  "Кафедра закупок": "Закупки",
+  "Кафедра изысканий": "Изыскания",
+  "Кафедра кадастра, геодезии": "Кадастр и геодезия",
+  "Кафедра лабораторного дела и химического анализа": "Лабораторное дело и химический анализ",
+  "Кафедра менеджмента и управления": "Менеджмент и управление",
+  "Кафедра метрологии и стандартизации": "Метрология и стандартизация",
+  "Кафедра нефтегазового дела": "Нефтегазовое дело",
+  "Кафедра оценочной деятельности": "Оценочная деятельность",
+  "Кафедра педагогики": "Педагогика",
+  "Кафедра подъёмных сооружений": "Подъёмные сооружения",
+  "Кафедра сметного дела": "Сметное дело",
+  "Кафедра социальной сферы": "Социальная сфера",
+  "Кафедра строительства": "Строительство",
+  "Кафедра транспорта, дорог": "Транспорт и дороги",
+  "Кафедра туризма": "Туризм",
+  "Кафедра физической культуры и спорта": "Физическая культура и спорт",
+  "Кафедра экологии": "Экология",
+  "Кафедра экономики, финансов, бухгалтерии": "Экономика, финансы, бухгалтерия",
+  "Кафедра энергетики": "Энергетика",
+  "Кафедра юриспруденции": "Юриспруденция"
+};
+// ключ для устойчивого сравнения: нижний регистр, ё→е, схлопнутые пробелы
+function grpKey(s){ return String(s).toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim(); }
+const GRP_LABEL_IDX = {};
+Object.keys(GRP_LABEL).forEach(k => GRP_LABEL_IDX[grpKey(k)] = GRP_LABEL[k]);
+function grpLabel(name){
+  const hit = GRP_LABEL_IDX[grpKey(name)];
+  return hit !== undefined ? hit : name;   // нет в справочнике — показываем как в DATA
+}
+
+// Переопределение подписи КАРТОЧКИ направления для конкретной пары «раздел + направление».
+// Данные не меняем — это только подпись на экране, когда внутренний шифр направления
+// плохо читается как заголовок. Нет пары в справочнике → подпись как обычно, из данных.
+const CARD_LABEL = {
+  pp: {
+    "Кафедра лабораторного дела и химического анализа": "Лабораторное дело — переподготовка",
+    "Кафедра метрологии и стандартизации": "Метрология — переподготовка",
+    "Кафедра менеджмента и управления": "Профессии руководителя и управленца",
+    "Кафедра педагогики": "Педагогические профессии — переподготовка",
+    "Кафедра физической культуры и спорта": "Физкультура и спорт — переподготовка",
+    "Кафедра строительства": "Строительство — переподготовка",
+    "Кафедра транспорта, дорог": "Транспорт и дороги — переподготовка"
+  },
+  pk: {
+    "Лаборатории и химический анализ": "Лабораторное дело — повышение квалификации",
+    "Метрология и стандартизация": "Метрология — повышение квалификации",
+    "Безопасность": "Комплексная безопасность организации",
+    "Управление и менеджмент": "Навыки управления для действующих руководителей",
+    "Педагогика и образование": "Педагогика — повышение квалификации",
+    "Спорт и физическая культура": "Физкультура и спорт — повышение квалификации",
+    "Строительство и ЖКХ": "Строительство и ЖКХ — повышение квалификации"
+  },
+  rab: {
+    "Строительство и жилищно-коммунальное хозяйство": "Строительные и коммунальные рабочие профессии"
+  },
+  pb: {
+    "Б8. Требования промышленной безопасности к оборудованию, работающему под давлением": "Оборудование под давлением — Б8",
+    "Б9. Требования промышленной безопасности к подъемным сооружениям": "Подъёмные сооружения — Б9",
+    "Г1. Требования к порядку работы в электроустановках потребителей": "Электроустановки потребителей — Г1",
+    "Г2. Требования к порядку работы на тепловых энергоустановках и тепловых сетях": "Тепловые энергоустановки — Г2",
+    "Г3. Требования к эксплуатации электрических станций и сетей": "Электрические станции и сети — Г3"
+  }
+};
+// индекс с устойчивым ключом (регистр/ё/пробелы) по каждому разделу
+const CARD_LABEL_IDX = {};
+Object.keys(CARD_LABEL).forEach(sec => {
+  CARD_LABEL_IDX[sec] = {};
+  Object.keys(CARD_LABEL[sec]).forEach(n => { CARD_LABEL_IDX[sec][grpKey(n)] = CARD_LABEL[sec][n]; });
+});
+// подпись карточки: сперва CARD_LABEL по паре «раздел+направление», иначе — как в данных (grpLabel)
+function cardLabel(secKey, dirName){
+  const sec = CARD_LABEL_IDX[secKey];
+  const hit = sec ? sec[grpKey(dirName)] : undefined;
+  return hit !== undefined ? hit : grpLabel(dirName);
+}
+
+// строка пути (хлебные крошки). parts: [{t, act}]; act:'home'|'sec' — кликабельно, без act — текущее место
+function crumbs(parts){
+  const html = parts.map(p=>{
+    if(p.act) return `<button type="button" class="crumb ${p.act==="home"?"crumbHome":""}" data-crumb="${p.act}">${esc(p.t)}</button>`;
+    return `<span class="crumbCur">${esc(p.t)}</span>`;
+  }).join(`<span class="crumbSep">·</span>`);
+  return `<div class="crumbs">${html}</div>`;
+}
+
+// нижний дубль строки пути — только под длинными списками (показано больше 25 позиций).
+// одна кнопка «↑ Наверх» с тем же действием, что «← Все разделы» (data-crumb="home").
+function bottomCrumbs(shownCount){
+  if(shownCount <= 25) return "";
+  const backLabel = catOpen ? "← Вернуться ко всем разделам" : "← Вернуться на главную";
+  return `<div class="crumbs crumbsBottom"><button type="button" class="crumb crumbUp" data-crumb="home">${backLabel}</button></div>`;
+}
+
+// короткое пояснение под количеством в кнопке раздела (простым языком)
+const SEC_HINT = {
+  pp:  "Новая профессия с нуля — диплом о переподготовке",
+  pk:  "Продление и обновление допуска — удостоверение",
+  obl: "Нужно любой организации независимо от сферы",
+  ot:  "По требованию закона, с записью в реестр Минтруда",
+  pb:  "Подготовка к проверке знаний в Ростехнадзоре",
+  rab: "Рабочая профессия или повышение разряда — свидетельство",
+  kons:"Услуги, а не обучение — отчёт и заключение по итогам"
+};
+
+// цвета раздела (текст, фон, рамка) — для плашки принадлежности программы к разделу
+const SEC_COLOR = {
+  pp:  {t:"#1A5A8E", bg:"#E8F2FB", br:"#BCD9F0"},
+  pk:  {t:"#0A5F67", bg:"#E1F2F3", br:"#B4DEE1"},
+  obl: {t:"#8A4E0A", bg:"#FDF2E4", br:"#F0D6AC"},
+  ot:  {t:"#A83B22", bg:"#FBEDE9", br:"#F2C9BC"},
+  pb:  {t:"#55407F", bg:"#F0ECF8", br:"#D3C8EA"},
+  rab: {t:"#26663F", bg:"#E9F4EE", br:"#BADCC7"},
+  kons:{t:"#6B5433", bg:"#F3EEE8", br:"#DDD0BE"}
+};
+// инлайн-стиль плашки по ключу раздела
+function secPillStyle(key){
+  const c = SEC_COLOR[key];
+  return c ? ` style="color:${c.t};background:${c.bg};border-color:${c.br}"` : "";
+}
+
+// сокращения разделов и цветной бейдж перед названием программы
+const SEC_ABBR = { pp:"ПП", pk:"ПК", obl:"ОБЯЗ", ot:"ОТ", pb:"ПБ", rab:"РАБ", kons:"УСЛ" };
+function secBadge(key){
+  const c = SEC_COLOR[key], ab = SEC_ABBR[key];
+  if(!c || !ab) return "";
+  return `<span class="sbadge" style="color:${c.t};background:${c.bg};border-color:${c.br}">${ab}</span>`;
+}
+
+/* ============================================================
+   СОРТИРОВКА «ЧАСТО ЗАКАЗЫВАЮТ» (поле top)
+   top заполнен -> программа выше; меньше значение -> выше; при равном
+   значении — по алфавиту. Программы без top не трогаем — оставляем как есть.
+   ============================================================ */
+// ранг для сравнения: программы без top уходят в самый низ
+function topRank(it){ return (it && it.top != null) ? it.top : Infinity; }
+// переставить список: сначала top-программы (по возрастанию, затем по алфавиту),
+// потом все остальные в исходном порядке. getIt — как достать программу из элемента.
+function topFirst(items, getIt){
+  const withTop = [], rest = [];
+  items.forEach(x=>{
+    const it = getIt(x);
+    if(it && it.top != null) withTop.push(x); else rest.push(x);
+  });
+  withTop.sort((a,b)=>{
+    const ia = getIt(a), ib = getIt(b);
+    return ia.top - ib.top || ia.t.localeCompare(ib.t, "ru");
+  });
+  return withTop.concat(rest);
+}
+
+// какие программы попадают в плитку -> массив [si,gi,ii,it]; дубликаты убраны
+function tileItems(tile){
+  const seen = new Set(), out = [];
+  const add = (si,gi,ii,it)=>{ const k = keyOf(si,gi,ii); if(seen.has(k)) return; seen.add(k); out.push([si,gi,ii,it]); };
+  (tile.groups||[]).forEach(([secKey, sub, subsec, exact])=>{
+    const si = DATA.findIndex(s=>s.key===secKey);
+    if(si < 0) return;
+    const nsub = normQ(sub);
+    const subKey = grpKey(sub);            // ключ для ТОЧНОГО совпадения имени направления
+    // необязательный 3-й элемент — точное название подраздела; сравниваем
+    // устойчиво (регистр/ё/пробелы), но именно на равенство, не по подстроке
+    const wantSubsec = subsec != null && String(subsec).trim() !== "";
+    const subsecKey = wantSubsec ? grpKey(subsec) : null;
+    DATA[si].groups.forEach((g,gi)=>{
+      // 4-й элемент exact=true -> имя направления сравнивается ТОЧНО (не по подстроке),
+      // чтобы источник не захватывал похожие названия (напр. «Транспорт» не тянет
+      // «…транспортировки нефти и газа»). Без exact поведение прежнее — подстрока.
+      const nameMatch = exact ? (grpKey(g.name) === subKey)
+                              : (nsub === "" || normQ(g.name).includes(nsub));
+      if(nameMatch){
+        g.items.forEach((it,ii)=>{
+          if(wantSubsec && grpKey(it.sub || "") !== subsecKey) return;
+          add(si,gi,ii,it);
+        });
+      }
+    });
+  });
+  if((tile.words||[]).length){
+    const si = DATA.findIndex(s=>s.key==="rab");
+    if(si >= 0){
+      // слово с префиксом "^" ищется только В НАЧАЛЕ слова (по границе токена), иначе — как
+      // подстрока. Так "^водител" находит «Водитель…», но не «Делопроизводитель».
+      const nw = tile.words.map(w=>{
+        const anchored = String(w).charAt(0) === "^";
+        return { anchored, w: normQ(anchored ? String(w).slice(1) : w) };
+      });
+      DATA[si].groups.forEach((g,gi)=>{
+        g.items.forEach((it,ii)=>{
+          const nt = normQ(it.t);
+          const hit = nw.some(o => o.anchored ? (" "+nt).includes(" "+o.w) : nt.includes(o.w));
+          if(hit) add(si,gi,ii,it);
+        });
+      });
+    }
+  }
+  // точечные источники: конкретная программа по ТОЧНОМУ названию внутри ТОЧНОГО направления.
+  // Нужны, когда надо взять одну программу из направления, не подтянув остальное. Формат:
+  // progs:[[secKey, «Название направления», «Название программы»]]
+  (tile.progs||[]).forEach(([secKey, dirName, title])=>{
+    const si = DATA.findIndex(s=>s.key===secKey);
+    if(si < 0) return;
+    const dirKey = grpKey(dirName), titleKey = grpKey(title);
+    DATA[si].groups.forEach((g,gi)=>{
+      if(grpKey(g.name) !== dirKey) return;
+      g.items.forEach((it,ii)=>{ if(grpKey(it.t) === titleKey) add(si,gi,ii,it); });
+    });
+  });
+  return out;
+}
+
+// программы плитки; если есть дети — их программы и объединение без дублей.
+// Всё считается ОДИН раз при загрузке (см. TILE_ITEMS) и дальше только читается.
+function computeTile(tile){
+  if(tile.children && tile.children.length){
+    const kids = tile.children.map(tileItems);         // программы каждого ребёнка
+    // «Рабочие профессии» (words) не повторяют программы, уже попавшие в карточки направлений
+    const covered = new Set();
+    tile.children.forEach((c, ci)=>{
+      if(c.rabprof) kids[ci] = kids[ci].filter(r => !covered.has(keyOf(r[0], r[1], r[2])));
+      kids[ci].forEach(r => covered.add(keyOf(r[0], r[1], r[2])));
+    });
+    const seen = new Set(), items = [];                // родитель = объединение детей без дублей
+    kids.forEach(list => list.forEach(r=>{
+      const k = keyOf(r[0], r[1], r[2]);
+      if(seen.has(k)) return; seen.add(k); items.push(r);
+    }));
+    return {items, kids};
+  }
+  return {items: tileItems(tile), kids: null};
+}
+// «домашняя» плитка — та, что выбрана на стартовом экране по умолчанию.
+// Ищем по ключу раздела obl (устойчиво к смене порядка плиток); нет такой — берём первую.
+const HOME_TILE = (function(){
+  const i = TILES.findIndex(t => (t.groups||[]).some(g => g[0] === "obl"));
+  return i >= 0 ? i : 0;
+})();
+// сейчас на домашней плитке (её список — это и есть стартовый экран, кнопок возврата нет)
+function atHomeTile(){ return curTile === HOME_TILE && curChild === null; }
+
+// имя направления, на которое указывает источник groups (первое совпавшее) — для подписи карточки
+function resolveDirName(src){
+  const si = DATA.findIndex(s => s.key === src[0]);
+  if(si < 0) return src[1];
+  const nsub = normQ(src[1]), subKey = grpKey(src[1]), exact = src[3];
+  for(const g of DATA[si].groups){
+    const m = exact ? (grpKey(g.name) === subKey) : (nsub === "" || normQ(g.name).includes(nsub));
+    if(m) return g.name;
+  }
+  return src[1];
+}
+
+// авто-карточки направлений: одна карточка на источник groups/progs, имя — ИЗ ДАННЫХ
+// (через GRP_LABEL). Источник на весь раздел (пустой sub) — одна карточка с именем раздела.
+// Одинаково подписанные карточки сливаются, порядок — по первому появлению. Программы,
+// найденные по ключевым словам (words), собираются в одну карточку «Рабочие профессии» в
+// самом конце. Значок и тон карточек наследуются от родительской плитки.
+function autoChildren(tile){
+  const cards = [], byName = new Map();
+  function card(name){
+    let c = byName.get(name);
+    if(!c){ c = { name, groups: [], progs: [], icon: tile.icon, tone: tile.tone, auto: true }; byName.set(name, c); cards.push(c); }
+    return c;
+  }
+  // mergeCards: перечисленные направления сводятся в ОДНУ карточку с общим именем.
+  // Ключ — «раздел + название направления» (устойчиво: регистр/ё/пробелы). Приоритетнее CARD_LABEL.
+  const mergeMap = {};
+  (tile.mergeCards || []).forEach(m => (m.dirs || []).forEach(d => {
+    mergeMap[d[0] + " " + grpKey(d[1])] = m.label;
+  }));
+  (tile.groups || []).forEach(src => {
+    const si = DATA.findIndex(s => s.key === src[0]);
+    if(si < 0) return;
+    const wholeSection = (normQ(src[1]) === "" && !src[3]);
+    let name;
+    if(wholeSection){
+      name = DATA[si].name;
+    } else {
+      const dn = resolveDirName(src);
+      name = mergeMap[src[0] + " " + grpKey(dn)] || cardLabel(src[0], dn);
+    }
+    card(name).groups.push(src);
+  });
+  if(tile.progsLabel){
+    // все progs плитки — в ОДНУ карточку с заданным именем (когда программы взяты из разных
+    // направлений и раскладка по направлениям дала бы бессмысленные подписи)
+    (tile.progs || []).forEach(p => card(tile.progsLabel).progs.push(p));
+  } else {
+    (tile.progs || []).forEach(p => {
+      const si = DATA.findIndex(s => s.key === p[0]);
+      if(si < 0) return;
+      const g = DATA[si].groups.find(g => grpKey(g.name) === grpKey(p[1]));
+      card(cardLabel(p[0], g ? g.name : p[1])).progs.push(p);
+    });
+  }
+  // программы по ключевым словам — одной карточкой «Рабочие профессии», в самый конец
+  if(tile.words && tile.words.length && tileItems({ words: tile.words }).length){
+    cards.push({ name: "Рабочие профессии", words: tile.words.slice(), icon: tile.icon, tone: tile.tone, auto: true, rabprof: true });
+  }
+  return cards.length >= 2 ? cards : null;   // 0–1 карточка → плитка сразу открывает список программ
+}
+
+// проставить авто-карточки всем плиткам, кроме домашней и плиток с ручными детьми
+TILES.forEach((t, ti) => {
+  if(ti === HOME_TILE) return;
+  if(t.children && t.children.length) return;   // ручные дети (Медицина, Рабочие) — не трогаем
+  const ch = autoChildren(t);
+  if(ch) t.children = ch;
+});
+
+// считаем один раз при загрузке и кэшируем: [{items, kids}]
+const TILE_ITEMS = TILES.map(computeTile);
+
+// программы, которые сейчас показываем в списке: выбранный ребёнок или сама плитка
+function currentTileItems(){
+  if(curTile === null) return [];
+  const c = TILE_ITEMS[curTile];
+  if(!c) return [];
+  if(curChild !== null && c.kids) return c.kids[curChild] || [];
+  return c.items;
+}
+// эта плитка сейчас развёрнута как родитель (показываем детей)?
+function activeParent(){
+  return (curTile !== null && TILES[curTile] && TILES[curTile].children && TILES[curTile].children.length) ? curTile : null;
+}
+
+// одна кнопка-плитка. o:{name,icon,tone,cnt,first,extra,data,active,hasChildren}
+function tileButton(o){
+  const tone = TILE_TONE[o.tone];
+  const icoStyle = o.first ? "" : (tone ? ` style="background:${tone.bg};color:${tone.fg}"` : "");
+  const ico = `<span class="tileIco"${icoStyle}><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${o.icon}"></use></svg></span>`;
+  const hint = o.first ? `<span class="tileFirstHint">Требуют от любой организации, независимо от сферы</span>` : "";
+  // стрелка «→»: у первой тёмной плитки и у родительских (сигнал «раскроется»)
+  const arrow = (o.first || o.hasChildren) ? `<span class="tileArrow" aria-hidden="true">→</span>` : "";
+  return `<button type="button" class="tile ${o.extra} ${o.active?'on':''}" ${o.data}>
+      ${ico}
+      <span class="tileTxt">
+        <span class="tileName">${esc(o.name)}</span>
+        ${hint}
+        <span class="tileCnt">${(o.cntNote && o.cnt <= 10) ? esc(o.cntNote) : (o.cnt + " " + plural(o.cnt, PROG))}</span>
+      </span>
+      ${arrow}
+    </button>`;
+}
+function topCell(idx, extra){
+  const t = TILES[idx];
+  const hasChildren = !!(t.children && t.children.length);
+  return tileButton({
+    name:t.name, icon:t.icon, tone:t.tone, cnt:TILE_ITEMS[idx].items.length, cntNote:t.cntNote,
+    first: idx===0, extra, data:`data-tile="${idx}"`, hasChildren,
+    active: curTile===idx && !hasChildren   // родитель в обычной сетке не подсвечиваем (он ведёт к детям)
+  });
+}
+function childCell(P, ci){
+  const c = TILES[P].children[ci];
+  return tileButton({
+    name:c.name, icon:c.icon, tone:c.tone, cnt:TILE_ITEMS[P].kids[ci].length,
+    first:false, extra:"", data:`data-parent="${P}" data-child="${ci}"`, hasChildren:false,
+    active: curTile===P && curChild===ci
+  });
+}
+
+// отрисовать область плиток: обычная сетка ИЛИ (для развёрнутого родителя) дочерние + строка возврата.
+// Счётчики берутся из кэша TILE_ITEMS — пересчёта нет.
+function renderTilesArea(){
+  const P = activeParent();
+  const head = document.querySelector(".tilesHead");
+  const back = $("#tilesBack");
+  if(P === null){
+    if(head) head.style.display = "";
+    if(back) back.innerHTML = "";
+    $("#tilesFirst").innerHTML = TILES.length ? topCell(0, "tileFirst") : "";
+    let h = "";
+    for(let i = 1; i < TILES.length; i++) h += topCell(i, "");
+    $("#tilesGrid").innerHTML = h;
+  } else {
+    if(head) head.style.display = "none";
+    if(back) back.innerHTML = `<div class="tilesBackRow">
+        <button type="button" class="tilesBackBtn" data-tileback="1">← Ко всем подразделениям</button>
+        <span class="tilesParentName">${esc(TILES[P].name)}</span>
+      </div>`;
+    $("#tilesFirst").innerHTML = "";
+    let h = "";
+    TILES[P].children.forEach((c,ci)=> h += childCell(P, ci));
+    $("#tilesGrid").innerHTML = h;
+  }
+}
+// прежнее имя оставляем как синоним — используется в других местах
+function markTiles(){ renderTilesArea(); }
+
+function renderTile(){
+  const isChild = curChild !== null && TILES[curTile].children;
+  const tile = isChild ? TILES[curTile].children[curChild] : TILES[curTile];
+  const items = currentTileItems();
+  const isHome = atHomeTile();
+  const homeLabel = catOpen ? "← Все разделы" : "← На главную";
+  const crumbParts = isChild
+    ? [{t:homeLabel, act:"home"}, {t:TILES[curTile].name, act:"tileparent"}, {t:tile.name}]
+    : [{t:homeLabel, act:"home"}, {t:tile.name}];
+  // домашняя плитка «Обязательно…» — это и есть стартовый экран: возвращаться некуда, кнопок нет.
+  // у дочерней плитки кнопку над списком тоже не выводим — над сеткой детей уже есть «← Ко всем подразделениям».
+  const resetBtn = (isChild || isHome) ? "" : `<button class="rsel" id="tileReset">← Ко всем подразделениям</button>`;
+  let h = (isHome ? "" : crumbs(crumbParts))
+    + `<div class="tileBar">
+      <div class="tileBarInfo"><b>${esc(tile.name)}</b> — ${items.length} ${plural(items.length, PROG)}</div>
+      ${resetBtn}
+    </div>`;
+  if(!items.length){
+    h += `<div class="empty">Пока нет программ для этого подразделения.</div>`;
+    $("#catBody").innerHTML = h;
+    return;
+  }
+  // поле фильтра — только для больших подборок (> PAGE программ)
+  if(items.length > PAGE){
+    h += `<div class="gfilterRow">
+      <input class="gfilter" id="gfilter" type="search" autocomplete="off"
+        placeholder="Фильтр внутри подборки — например: медсестра" value="${esc(grpFilter)}">
+      <span class="gfcount" id="fCount"></span>
+    </div>`;
+  }
+  h += `<div id="progList"></div>`;
+  $("#catBody").innerHTML = h;
+  fillTileList();
+}
+
+/* ============================================================
+   ПОСТРАНИЧНЫЙ ПОКАЗ СПИСКОВ + ФИЛЬТР ВНУТРИ НАПРАВЛЕНИЯ
+   ============================================================ */
+// кнопки под списком. «Показать ещё» — всегда, пока есть остаток.
+// «Показать все N» — только если N ≤ 300 (иначе браузер подвисает); при N > 300 вместо неё подсказка.
+function moreControls(total){
+  const rest = total - Math.min(shownLimit, total);
+  if(rest <= 0) return "";
+  let h = `<div class="moreWrap">
+    <button class="moreBtn" id="moreBtn" type="button">Показать ещё ${Math.min(PAGE, rest)} — осталось ${rest}</button>`;
+  if(total > 300){
+    h += `<div class="moreHint">Список большой — воспользуйтесь фильтром выше, так быстрее</div>`;
+  } else {
+    h += `<button class="moreAll" id="moreAll" type="button">Показать все ${total}</button>`;
+  }
+  return h + `</div>`;
+}
+
+// собрать HTML: первые shownLimit элементов + кнопки «показать ещё»
+function listWithMore(items, renderFn){
+  const lim = Math.min(shownLimit, items.length);
+  return items.slice(0, lim).map(renderFn).join("") + moreControls(items.length);
+}
+
+// программы текущего направления с учётом выбранного подраздела (до фильтра)
+function catCandidates(){
+  const grp = DATA[curSec].groups[curGrp];
+  const base = [];
+  grp.items.forEach((it,ii)=>{
+    if(!curSub){ base.push([it,ii]); return; }
+    if(curSub.charCodeAt(0) === 0){ if(!it.sub) base.push([it,ii]); }   // сентинел «без подраздела»
+    else if(it.sub === curSub) base.push([it,ii]);
+  });
+  return topFirst(base, x=>x[0]);   // top-программы наверх
+}
+
+// применить текстовый фильтр внутри направления
+function catFiltered(){
+  const base = catCandidates();
+  const f = normQ(grpFilter);
+  if(!f) return {list:base, total:base.length, matched:base.length};
+  const list = base.filter(([it]) => normQ(it.t).includes(f));
+  return {list, total:base.length, matched:list.length};
+}
+
+// заполнить только список программ каталога (без перерисовки шапки — фильтр сохраняет фокус)
+function fillCatList(){
+  const {list, total, matched} = catFiltered();
+  const sec = DATA[curSec], grp = sec.groups[curGrp];
+  // ряд кнопок подразделов убран, поэтому у программ с заполненным подразделом
+  // показываем его прямо в строке пути: «раздел · направление · подраздел»
+  $("#progList").innerHTML = listWithMore(list, ([it,ii])=>
+      row(curSec,curGrp,ii,it, it.sub ? sec.name+" · "+grpLabel(grp.name)+" · "+it.sub : ""))
+    + bottomCrumbs(Math.min(shownLimit, list.length));
+  const cnt = $("#fCount");
+  if(cnt) cnt.textContent = `показано ${matched} из ${total}`;
+}
+
+// заполнить только список результатов глобального поиска
+function fillSearchList(){
+  $("#progList").innerHTML = listWithMore(SEARCH_HITS,
+    ([si,gi,ii,it,sn,gn])=> row(si,gi,ii,it, sn+" · "+grpLabel(gn)+(it.sub?" · "+it.sub:"")))
+    + bottomCrumbs(Math.min(shownLimit, SEARCH_HITS.length));
+}
+
+// применить текстовый фильтр к программам выбранной плитки
+function tileFiltered(){
+  const items = currentTileItems();
+  const f = normQ(grpFilter);
+  const filtered = f ? items.filter(([si,gi,ii,it]) => normQ(it.t).includes(f)) : items;
+  return {filtered, total:items.length, matched:filtered.length};
+}
+
+// активная авто-карточка направления (или null, если это ручной ребёнок / прямой список плитки)
+function activeAutoChild(){
+  if(curTile === null || curChild === null) return null;
+  const t = TILES[curTile];
+  if(!t.children || !t.children[curChild]) return null;
+  const c = t.children[curChild];
+  return c.auto ? c : null;
+}
+
+// заполнить список программ плитки.
+// Авто-карточка направления — плоский список без заголовков разделов: обычная карточка
+// сортируется топ-наверх (иначе порядок строк), «Рабочие профессии» — по алфавиту.
+// Иначе (ручные дети/прямой список плитки) — прежняя группировка с подзаголовками разделов.
+function fillTileList(){
+  const {filtered, total, matched} = tileFiltered();
+  const auto = activeAutoChild();
+  // плитка со слиянием (mergeCards), схлопнувшаяся в одну карточку и потому открытая списком,
+  // тоже показывается плоско, без подзаголовков разделов — как одна карточка
+  const directFlat = !auto && curChild === null && curTile !== null && !(TILES[curTile].children) && !!TILES[curTile].mergeCards;
+  const flat = !!auto || directFlat;
+  let ordered, bySec = null;
+  if(flat){
+    ordered = (auto && auto.rabprof)
+      ? filtered.slice().sort((a,b)=> a[3].t.localeCompare(b[3].t, "ru"))
+      : topFirst(filtered, r=>r[3]);
+  } else {
+    bySec = new Map();
+    filtered.forEach(r=>{ const si=r[0]; if(!bySec.has(si)) bySec.set(si,[]); bySec.get(si).push(r); });
+    ordered = [];
+    DATA.forEach((s,si)=>{ if(bySec.has(si)) topFirst(bySec.get(si), r=>r[3]).forEach(r=>ordered.push(r)); });
+  }
+  const slice = ordered.slice(0, Math.min(shownLimit, ordered.length));
+  let h = "", prevSi = -1;
+  slice.forEach(([si,gi,ii,it])=>{
+    if(!flat && si !== prevSi){
+      h += `<div class="grpTitle">${esc(DATA[si].name)} — ${bySec.get(si).length}</div>`;
+      prevSi = si;
+    }
+    h += row(si,gi,ii,it, DATA[si].name+" · "+grpLabel(DATA[si].groups[gi].name)+(it.sub?" · "+it.sub:""));
+  });
+  h += moreControls(ordered.length);
+  h += atHomeTile() ? "" : bottomCrumbs(slice.length);   // на стартовом экране кнопки возврата нет
+  $("#progList").innerHTML = h;
+  const cnt = $("#fCount");
+  if(cnt) cnt.textContent = `показано ${matched} из ${total}`;
+}
+
+// перезаполнить активный список (для кнопок «показать ещё» и фильтра)
+function refillList(){
+  if(normQ($("#q").value).length >= 2) fillSearchList();
+  else if(curTile !== null) fillTileList();
+  else fillCatList();
+}
+
+function renderCat(){
+  const q = normQ($("#q").value);
+  if(q.length >= 2){ renderSearch(q); return; }
+  if(curTile !== null){
+    const t = TILES[curTile];
+    if(t.children && t.children.length && curChild === null){
+      // развёрнутый родитель: детей показывает область плиток, список программ пуст
+      $("#catBody").innerHTML = "";
+      return;
+    }
+    renderTile(); return;
+  }
+
+  // навигация по разделам скрыта, пока её не раскрыли переключателем (#catToggle)
+  if(!catOpen){ $("#catBody").innerHTML = ""; return; }
+
+  const sec = DATA[curSec];
+  const grp = sec.groups[curGrp];
+
+  // подразделы внутри направления — в порядке появления
+  const subs = [];
+  grp.items.forEach(it=>{ if(it.sub && subs.indexOf(it.sub) < 0) subs.push(it.sub); });
+  if(subs.length && curSub && subs.indexOf(curSub) < 0) curSub = "";
+
+  // строка пути — самый первый элемент внутри #catBody, над кнопками разделов
+  const crumbParts = [
+    {t:"← Все разделы", act:"home"},
+    {t:sec.name, act:"sec"},
+    {t:grpLabel(grp.name)}
+  ];
+  if(curSub) crumbParts.push({t: curSub.charCodeAt(0)===0 ? "Без подраздела" : curSub});
+  let h = crumbs(crumbParts);
+
+  h += '<div class="label">Раздел</div><div class="secs">';
+  DATA.forEach((s,i)=>{
+    const total = s.groups.reduce((a,g)=>a+g.items.length,0);
+    h += `<button class="sec ${i===curSec?'on':''}" data-sec="${i}">${esc(s.name)}
+      <small>${total} ${plural(total, PROG)} · ${esc(s.doc)}</small>
+      <small class="secHint">${esc(SEC_HINT[s.key]||"")}</small></button>`;
+  });
+  h += '</div>';
+
+  h += '<div class="label">Направление</div><div class="groups">';
+  sec.groups.forEach((g,i)=>{
+    h += `<button class="grp ${i===curGrp?'on':''}" data-grp="${i}">${esc(grpLabel(g.name))}<span class="c">${g.items.length}</span></button>`;
+  });
+  h += '</div>';
+
+  h += `<div class="grpTitle">${esc(grpLabel(grp.name))}</div>`;
+
+  // Ряд кнопок подразделов (.subs) убран намеренно: после того как подразделы медицины
+  // стали дочерними плитками, этот ряд дублировал навигацию. curSub и фильтрация ниже
+  // сохранены (нужны логике плиток), но кнопки на экран не выводим — подраздел каждой
+  // программы теперь виден в справочной строке пути (.progpath) под её названием.
+
+  const shown = [];
+  grp.items.forEach((it,ii)=>{
+    if(!curSub) shown.push([it,ii]);
+    else if(curSub === "\u0000"){ if(!it.sub) shown.push([it,ii]); }
+    else if(it.sub === curSub) shown.push([it,ii]);
+  });
+
+  // поле фильтра — только для длинных направлений (> PAGE программ)
+  if(grp.items.length > PAGE){
+    h += `<div class="gfilterRow">
+      <input class="gfilter" id="gfilter" type="search" autocomplete="off"
+        placeholder="Фильтр внутри направления — например: аппаратчик" value="${esc(grpFilter)}">
+      <span class="gfcount" id="fCount"></span>
+    </div>`;
+  }
+
+  if(shown.some(x=>x[0].ot)){
+    h += `<div class="hint">Для программ по охране труда в заявке дополнительно потребуются <b>должность</b>, <b>наименование и ИНН организации</b> и <b>Ф.И.О. в дательном падеже</b> — они заполняются во вкладке «Выбранное».</div>`;
+  }
+
+  h += `<div id="progList"></div>`;
+  $("#catBody").innerHTML = h;
+  fillCatList();
+}
+
+function renderSearch(q){
+  const qt = toks(q);
+  const scored = [];
+  IDX.forEach(e=>{
+    let sc = 0;
+    if(e.np.includes(q)) sc = 1000;        // точное вхождение в название программы — выше
+    else if(e.n.includes(q)) sc = 600;      // вхождение только в направление/подраздел — ниже
+    if(qt.length){
+      let m = 0;
+      qt.forEach(w=>{ if(e.tk.some(t => t.indexOf(w)===0 || w.indexOf(t)===0)) m++; });
+      const need = qt.length === 1 ? 1 : Math.max(2, Math.ceil(qt.length * 0.6));
+      if(m >= need){
+        sc += Math.round(m / qt.length * 100) + m;
+        // бонус, если слова запроса нашлись именно в названии программы
+        let mp = 0;
+        qt.forEach(w=>{ if(e.tp.some(t => t.indexOf(w)===0 || w.indexOf(t)===0)) mp++; });
+        sc += mp * 40;
+      } else if(sc === 0) return;
+    } else if(sc === 0) return;
+    scored.push([sc, e]);
+  });
+  // релевантность — главный критерий; при равной релевантности выше top-программы
+  // (по возрастанию), затем по алфавиту
+  scored.sort((a,b)=>
+    b[0]-a[0]
+    || topRank(a[1].it) - topRank(b[1].it)
+    || a[1].it.t.localeCompare(b[1].it.t, "ru"));
+  SEARCH_HITS = scored.map(x=>[x[1].si, x[1].gi, x[1].ii, x[1].it, x[1].sn, x[1].gn]);
+  let h = crumbs([{t: catOpen ? "← Все разделы" : "← На главную", act:"home"}, {t:"Результаты поиска"}])
+    + `<div class="grpTitle">Найдено: ${SEARCH_HITS.length}</div>`;
+  if(!SEARCH_HITS.length){
+    h += `<div class="empty">Ничего не нашлось. Попробуйте часть слова — например «сварщ» вместо «сварщик».</div>`;
+    $("#catBody").innerHTML = h;
+    return;
+  }
+  h += `<div id="progList"></div>`;
+  $("#catBody").innerHTML = h;
+  fillSearchList();   // первые PAGE + кнопки «показать ещё»
+}
+
+function row(si,gi,ii,it,path){
+  const k = keyOf(si,gi,ii);
+  const on = picked.has(k);
+  const pv = on ? picked.get(k) : null;
+  const qty = (pv && Array.isArray(pv.people) && pv.people.length) ? pv.people.length : 1;
+  const badge = secBadge(DATA[si] && DATA[si].key);
+  const topMark = (it.top != null) ? `<span class="topmark">Часто заказывают</span>` : "";
+  const pills = [];
+  if(it.cat) pills.push(`<span class="pill cat">${esc(it.cat)}</span>`);
+  const secKey = DATA[si] && DATA[si].key;
+  if(secKey === "kons"){
+    // услуги: часов и дней нет. Вместо них — примечание (если заполнено) плашкой
+    // того же вида, что часы, но в цветах раздела «Консультационные услуги».
+    if(it.note){
+      const c = SEC_COLOR.kons;
+      pills.push(`<span class="pill h" style="background:${c.bg};border-color:${c.br};color:${c.t}">${esc(it.note)}</span>`);
+    }
+  } else {
+    if(it.h) pills.push(`<span class="pill h">${esc(it.h)} ч</span>`);
+    if(it.d) pills.push(`<span class="pill days">${esc(it.d)} дн.</span>`);
+  }
+  if(it.code) pills.push(`<span class="pill">код ${esc(it.code)}</span>`);
+  if(it.q) pills.push(`<span class="pill">${esc(it.q)}</span>`);
+  let meta = pills.length ? `<div class="m">${pills.join("")}</div>` : "";
+  if(path) meta += `<div class="progpath">${esc(path)}</div>`;   // путь — справочный текст, не плашка
+  return `<div class="prog ${on?'picked':''}" data-k="${k}">
+    <input type="checkbox" ${on?'checked':''} data-k="${k}" id="c_${k}">
+    <div class="info">
+      <div class="th">${badge}${topMark}<label class="t" for="c_${k}">${esc(it.t)}</label></div>
+      ${meta}
+    </div>
+    ${secKey === "kons" ? "" : `<div class="qty"><label for="q_${k}">чел.</label>
+      <input type="number" min="1" max="999" value="${qty}" data-qk="${k}" id="q_${k}"></div>`}
+  </div>`;
+}
+
+/* ============================================================
+   ВЫБРАННОЕ
+   ============================================================ */
+function forkOpts(h){
+  const parts = String(h||"").split(/[\/\-]/).map(x=>x.trim()).filter(x=>/^\d+$/.test(x));
+  return parts.length > 1 ? parts : null;
+}
+function defHours(h, secKey){
+  const o = forkOpts(h);
+  if(!o) return String(h||"");
+  if(secKey === "pp") return "";          // переподготовка — объём выбирает кадровик
+  const n = o.map(Number);
+  if(secKey === "ot") return String(Math.min.apply(null, n));  // охрана труда — базовый объём
+  return String(Math.max.apply(null, n));
+}
+function hOf(v){
+  if(forkOpts(v.h)) return v.hSel || "";   // есть вилка — считается только выбранное
+  return v.h || "";
+}
+
+function totalPeople(){ let n=0; picked.forEach(v=>{ if(v.secKey!=="kons" && Array.isArray(v.people)) n+=v.people.length; }); return n; }
+function countServices(){ let n=0; picked.forEach(v=>{ if(v.secKey==="kons") n++; }); return n; }
+function hasOT(){ let f=false; picked.forEach(v=>{ if(v.ot) f=true; }); return f; }
+
+function renderSel(){
+  saveDraft();
+  const el = $("#viewSel");
+  if(!picked.size){
+    el.innerHTML = `<div class="empty">Пока ничего не выбрано.<br><br>Вернитесь в «Каталог программ» и отметьте нужные галочками.</div>`;
+    return;
+  }
+  const ot = hasOT();
+  const reg = registry();
+  const nSvc = countServices();
+  const nProg = picked.size - nSvc;
+
+  let h = `<div class="sumbar">
+    <div><div class="n">${nProg}</div><div class="l">программ выбрано</div></div>
+    ${nSvc ? `<div><div class="n">${nSvc}</div><div class="l">услуг выбрано</div></div>` : ""}
+    <div><div class="n" id="pplN">${totalPeople()}</div><div class="l">строк-слушателей</div></div>
+    <div><div class="n" id="uniqN">${reg.size}</div><div class="l">человек (уникальных)</div></div>
+    <div class="acts">
+      <button class="btn" id="dlw">Скачать заявку (Word)</button>
+      <button class="btn ghost" id="cp">Скопировать текстом</button>
+      <button class="btn ghost" id="pr">Печать / PDF</button>
+      <button class="btn ghost" id="dsave" title="Сохранить заявку в файл — открывается двойным щелчком">Сохранить заявку</button>
+      <button class="btn ghost" id="dclr" title="Убрать все программы и очистить поля">Очистить всё</button>
+      <span class="savedot" id="savedAt"></span>
+    </div>
+  </div>`;
+
+  if(!lsOK){
+    h += `<div class="warnbar"><b>Автосохранение недоступно</b> — браузер запретил хранить данные для файла,
+      открытого с диска. Введённое пропадёт при закрытии вкладки.
+      Перед закрытием нажимайте <b>«Сохранить заявку»</b> — получится файл, который открывается двойным щелчком.</div>`;
+  }
+
+  h += `<div class="label">Организация-заказчик</div>
+  <div class="fields org">
+    <input id="oFull"  class="wide" placeholder="Полное наименование организации" value="${esc(ORG.full)}">
+    <input id="oShort" placeholder="Сокращённое наименование ${ot?'(обязательно для ОТ)':''}" value="${esc(ORG.short)}">
+    <input id="oInn"   placeholder="ИНН организации ${ot?'(обязательно для ОТ)':''}" value="${esc(ORG.inn)}">
+    <input id="oFio"   placeholder="Контактное лицо (ответственный исполнитель)" value="${esc(ORG.fio)}">
+    <input id="oTel"   placeholder="Телефон" value="${esc(ORG.tel)}">
+    <input id="oMail"  placeholder="E-mail" value="${esc(ORG.mail)}">
+  </div>`;
+
+  // datalist уже введённых людей
+  h += `<datalist id="fioList">` +
+       [...reg.values()].map(p=>`<option value="${esc(p.fio)}">`).join("") +
+       `</datalist>`;
+
+  const bySec = new Map();
+  picked.forEach((v,k)=>{
+    if(!bySec.has(v.secName)) bySec.set(v.secName, []);
+    bySec.get(v.secName).push([k,v]);
+  });
+
+  bySec.forEach((rows, secName)=>{
+    h += `<div class="grpTitle">${esc(secName)} — ${rows.length}</div>`;
+    rows.forEach(([k,v])=>{
+      // услуга (раздел kons): не таблица слушателей, а блок из четырёх полей
+      if(v.secKey === "kons"){
+        const sv = v.svc || newSvc();
+        h += `<div class="pcard konsc">
+          <div class="phead">
+            <div class="ptitle">${esc(v.t)}<div class="m"><span class="pill"${secPillStyle('kons')}>${esc(grpLabel(v.grpName))}</span></div></div>
+            <button class="del" data-del="${k}" title="Убрать услугу">×</button>
+          </div>
+          <div class="svcfields">
+            <div class="svcfield">
+              <label class="svclbl">Количество рабочих мест</label>
+              <input class="sf" type="number" min="1" inputmode="numeric" data-sk="${k}" data-sf="places" placeholder="например: 25" value="${esc(sv.places)}">
+              <div class="svchint">Основной показатель для расчёта стоимости</div>
+            </div>
+            <div class="svcfield">
+              <label class="svclbl">Количество площадок (адресов)</label>
+              <input class="sf" type="number" min="1" inputmode="numeric" data-sk="${k}" data-sf="sites" placeholder="1" value="${esc(sv.sites)}">
+              <div class="svchint">Если подразделения по разным адресам</div>
+            </div>
+            <div class="svcfield">
+              <label class="svclbl">Когда проводилась в последний раз</label>
+              <input class="sf" data-sk="${k}" data-sf="last" placeholder="например: 2021 или не проводилась" value="${esc(sv.last)}">
+            </div>
+            <div class="svcfield">
+              <label class="svclbl">Комментарий</label>
+              <textarea class="sf svcta" data-sk="${k}" data-sf="comment" placeholder="Вредные факторы, сроки, особые условия">${esc(sv.comment)}</textarea>
+            </div>
+          </div>
+        </div>`;
+        return;
+      }
+      const pills = [];
+      if(v.cat) pills.push(`<span class="pill cat">${esc(v.cat)}</span>`);
+      const fo = forkOpts(v.h);
+      if(fo){
+        const need = !hOf(v);
+        pills.push(`<select class="hsel ${need?"need":""}" data-hk="${k}" title="Выберите объём программы">` +
+          (need ? `<option value="">— выберите часы —</option>` : "") +
+          fo.map(o=>`<option value="${esc(o)}" ${o===hOf(v)?"selected":""}>${esc(o)} ч</option>`).join("") +
+          `</select>`);
+      } else if(v.h) pills.push(`<span class="pill h">${esc(v.h)} ч</span>`);
+      pills.push(`<span class="pill"${secPillStyle(v.secKey)}>${esc(grpLabel(v.grpName))}${v.sub?" · "+esc(v.sub):""}</span>`);
+      const isRab = v.secKey === "rab" && !!rankOpts(v.q);
+      h += `<div class="pcard ${v.ot?'otc':''}">
+        <div class="phead">
+          <div class="ptitle">${esc(v.t)}<div class="m">${pills.join("")}</div></div>
+          <button class="del" data-del="${k}" title="Убрать программу">×</button>
+        </div>
+        <div class="ptbl">
+          <div class="phdr ${v.ot?'ot':''} ${isRab?'rab':''}">
+            <span>№</span><span>Ф.И.О. (именительный)</span><span>Дата рождения</span><span>СНИЛС</span>
+            ${v.ot ? `<span>Должность</span><span>Ф.И.О. в дательном (КОМУ?)</span>`
+                   : `<span>Образование, квалификация по диплому</span>`}
+            ${isRab ? `<span>Разряд</span>` : ``}
+            <span></span>
+          </div>`;
+      v.people.forEach((p,i)=>{
+        const inp = (fn, ph, extra="") =>
+          `<input class="pf" data-pk="${k}" data-pi="${i}" data-pf="${fn}" placeholder="${ph}" value="${esc(p[fn])}" ${extra}>`;
+        const ro = isRab ? rankOpts(v.q) : null;
+        const rsel = ro
+          ? `<select class="rsel" data-rk="${k}" data-ri2="${i}" title="Разряд">` +
+            ro.map(o=>`<option value="${esc(o)}" ${o===rankOf(v,p)?"selected":""}>${esc(o)} разряд</option>`).join("") +
+            `</select>`
+          : "";
+        h += `<div class="prow ${v.ot?'ot':''} ${isRab?'rab':''}">
+          <span class="pn">${i+1}</span>
+          ${inp("fio","Иванов Иван Иванович",'list="fioList" autocomplete="off"')}
+          ${inp("bd","дд.мм.гггг")}
+          ${inp("snils","000-000-000 00")}
+          ${v.ot ? inp("post","Начальник участка") + inp("dat","Иванову Ивану Ивановичу")
+                 : inp("edu","высшее, инженер")}
+          ${rsel}
+          <button class="del sm" data-rm="${k}" data-ri="${i}" title="Убрать строку">×</button>
+        </div>`;
+      });
+      h += `</div>
+        <button class="addp" data-add="${k}">+ добавить слушателя</button>
+      </div>`;
+    });
+  });
+
+  // сводка по людям
+  if(reg.size){
+    const byMan = new Map();
+    picked.forEach(v => v.people.forEach(p=>{
+      const kk = normFio(p.fio); if(!kk) return;
+      if(!byMan.has(kk)) byMan.set(kk, {fio:p.fio, progs:[]});
+      byMan.get(kk).progs.push(v.t + (hOf(v) ? ` (${hOf(v)} ч)` : ""));
+    }));
+    h += `<div class="grpTitle">Сводка по слушателям — ${byMan.size}</div>`;
+    byMan.forEach(m=>{
+      h += `<div class="manrow"><b>${esc(m.fio)}</b><ul>` +
+           m.progs.map(t=>`<li>${esc(t)}</li>`).join("") + `</ul></div>`;
+    });
+  }
+
+  h += `<div class="note"><b>Что дальше.</b> Нажмите «Скачать заявку (Word)» — сохранится файл <b>.docx</b>,
+  который открывается в Word. Программы по охране труда выгружаются отдельной таблицей по форме
+  для ОТ / ОППП / СИЗ, остальное — по стандартной форме заявки.
+  Готовый файл отправьте на <b>${esc(MANAGER.email)}</b> или в мессенджер на <b>${esc(MANAGER.phone)}</b>.</div>`;
+
+  el.innerHTML = h;
+}
+
+/* ============================================================
+   СОБЫТИЯ
+   ============================================================ */
+function saveNow(){
+  if(!lsOK) return;
+  try{
+    clearTimeout(saveTimer);
+    if(picked.size) localStorage.setItem(LS_KEY, JSON.stringify(snapshot()));
+  }catch(e){}
+}
+window.addEventListener("beforeunload", saveNow);
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden) saveNow(); });
+
+let draftLoaded = false;
+if(window.__DRAFT__ && applySnapshot(window.__DRAFT__)){
+  draftLoaded = true;
+  saveNow();
+  setTimeout(()=>toast("Заявка открыта: программ — " + picked.size), 400);
+} else if(loadDraft()){
+  draftLoaded = true;
+  const n = picked.size;
+  setTimeout(()=>toast("Продолжаем с того же места: программ — " + n), 400);
+}
+// решение о первой вкладке принимается ниже, после объявления TABS/showTab (иначе TDZ)
+// плавная прокрутка к началу результатов (после отрисовки, с учётом залипающей шапки)
+function scrollToResults(selector){
+  requestAnimationFrame(()=>{                 // ждём, пока список отрисован и разложен
+    const el = $(selector);
+    if(!el) return;
+    const header = document.querySelector("header");
+    const hh = header ? header.offsetHeight : 0;   // фактическая высота шапки на момент прокрутки
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const y = el.getBoundingClientRect().top + window.pageYOffset - hh - 16;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+  });
+}
+
+// показать/скрыть крестик очистки по наличию текста в поле
+function updateClearBtn(){
+  const b = $("#qClear");
+  if(b) b.classList.toggle("show", $("#q").value.trim() !== "");
+}
+
+// отложенная прокрутка к результатам при РУЧНОМ вводе (у чипов — своя, мгновенная)
+let searchScrollTimer = null;
+function cancelSearchScroll(){
+  if(searchScrollTimer){ clearTimeout(searchScrollTimer); searchScrollTimer = null; }
+}
+// строка «Найдено: N» уже в видимой области окна?
+// видима, если её верх ниже залипающей шапки и выше нижнего края окна.
+function resultsAlreadyVisible(){
+  const el = document.querySelector("#catBody .grpTitle");
+  if(!el) return false;
+  const header = document.querySelector("header");
+  const hh = header ? header.offsetHeight : 0;   // фактическая высота шапки
+  const top = el.getBoundingClientRect().top;
+  return top >= hh && top <= window.innerHeight;
+}
+
+$("#q").addEventListener("input", ()=>{
+  const val = $("#q").value;
+  const has = val.trim() !== "";
+  // ввод текста в поиск сбрасывает выбранную плитку — поиск главнее
+  if(curTile !== null && has){ curTile = null; curChild = null; renderTilesArea(); }
+  if(has && catOpen) setCatOpen(false);             // поиск сворачивает навигацию по разделам
+  if(!has && !catOpen && curTile === null){ curTile = HOME_TILE; curChild = null; renderTilesArea(); }  // очистка поиска → домашняя плитка
+  $("#exWrap").style.display = has ? "none" : "";   // чипы прячутся, пока в поле есть текст
+  updateClearBtn();
+  shownLimit = PAGE;                                 // новый запрос — показываем сначала
+  renderCat();
+
+  cancelSearchScroll();                              // любое изменение поля сбрасывает прежний отсчёт
+  if(!has){
+    // поле очистили (крестиком, клавишей, удалением выделения) —
+    // вернуть человека к самому верху каталога, чтобы было понятно: вернулись в начало
+    scrollToResults(".searchHead");
+    return;
+  }
+  // ручной ввод: ждём 1100мс тишины после последней клавиши.
+  // задержка большая намеренно: аудитория печатает медленно, двумя пальцами,
+  // и паузы на поиск буквы доходят до ~800мс — при меньшей задержке страница
+  // уезжала бы вниз, пока человек ещё набирает запрос.
+  // прокручиваем только при 3+ символах и только если результаты ещё не видны на экране.
+  if(val.trim().length >= 3){
+    searchScrollTimer = setTimeout(()=>{
+      searchScrollTimer = null;
+      if(!resultsAlreadyVisible()) scrollToResults("#catBody .grpTitle");
+    }, 1100);
+  }
+});
+
+// крестик очистки: очистить поле и вернуть каталог
+$("#qClear").addEventListener("click", ()=>{
+  $("#q").value = "";
+  $("#q").dispatchEvent(new Event("input", {bubbles:true}));   // вернёт каталог, скроет чипы-логику и крестик
+  $("#q").focus();
+});
+
+// клик по чипу-примеру подставляет его текст в поиск (через делегирование)
+$("#exWrap").addEventListener("click", e=>{
+  const b = e.target.closest("[data-ex]");
+  if(!b) return;
+  $("#q").value = b.dataset.ex;
+  $("#q").dispatchEvent(new Event("input", {bubbles:true}));   // отрисует результаты поиска
+  $("#q").focus();
+  scrollToResults("#catBody .grpTitle");                       // к строке «Найдено: N»
+});
+
+// клик по плитке подразделения
+$("#tilesWrap").addEventListener("click", e=>{
+  // возврат от дочерних плиток к обычной сетке
+  if(e.target.closest("[data-tileback]")){
+    curTile = HOME_TILE; curChild = null; grpFilter = ""; shownLimit = PAGE;
+    renderTilesArea(); renderCat();
+    scrollToResults("#tilesWrap");
+    return;
+  }
+  // клик по дочерней плитке — открыть её программы
+  const cb = e.target.closest("[data-child]");
+  if(cb){
+    curTile = +cb.dataset.parent; curChild = +cb.dataset.child;
+    if(catOpen) setCatOpen(false);        // выбор плитки сворачивает навигацию по разделам
+    $("#q").value = ""; updateClearBtn(); grpFilter = ""; shownLimit = PAGE;
+    renderTilesArea(); renderCat();
+    scrollToResults("#catBody .tileBar");
+    return;
+  }
+  // клик по плитке верхнего уровня
+  const tb = e.target.closest("[data-tile]");
+  if(!tb) return;
+  curTile = +tb.dataset.tile; curChild = null;
+  if(catOpen) setCatOpen(false);   // выбор плитки сворачивает навигацию по разделам
+  $("#q").value = "";        // выбор плитки сбрасывает поиск
+  updateClearBtn();
+  grpFilter = "";            // и фильтр подборки
+  shownLimit = PAGE;
+  renderTilesArea();
+  renderCat();
+  // родитель — прокрутка к строке возврата над детьми; обычная плитка — к списку программ
+  const isParent = !!(TILES[curTile].children && TILES[curTile].children.length);
+  scrollToResults(isParent ? "#tilesBack" : "#catBody .tileBar");
+});
+
+// переключатель «Листать весь каталог по разделам» — запасной путь под плитками
+$("#catToggle").addEventListener("click", ()=>{
+  if(catOpen){                 // свернуть
+    setCatOpen(false);
+    curTile = HOME_TILE; curChild = null;   // свернули разделы → домашняя плитка
+    renderTilesArea(); renderCat();
+    return;
+  }
+  // раскрыть: выходим из режима плитки и поиска, чтобы показать именно разделы
+  setCatOpen(true);
+  curTile = null; curChild = null;
+  $("#q").value = ""; $("#exWrap").style.display = ""; updateClearBtn();
+  grpFilter = ""; shownLimit = PAGE;
+  renderTilesArea();
+  renderCat();
+  scrollToResults("#catBody .secs");   // к кнопкам разделов, иначе они появятся за краем экрана
+});
+
+$("#catBody").addEventListener("click", e=>{
+  // клики по строке пути (хлебные крошки)
+  const cr = e.target.closest("[data-crumb]");
+  if(cr){
+    if(cr.dataset.crumb === "home"){          // ← На главную / ← Все разделы
+      curChild = null; curSec = startSec(); curGrp = 0; curSub = ""; grpFilter = ""; shownLimit = PAGE;
+      $("#q").value = ""; $("#exWrap").style.display = ""; updateClearBtn();
+      curTile = catOpen ? null : HOME_TILE;   // в разделах — к списку разделов; иначе — к домашней плитке
+      renderTilesArea(); renderCat(); window.scrollTo(0, 0);
+    } else if(cr.dataset.crumb === "tileparent"){  // назад к дочерним плиткам родителя
+      curChild = null; grpFilter = ""; shownLimit = PAGE;
+      renderTilesArea(); renderCat();
+      scrollToResults("#tilesWrap");
+    } else if(cr.dataset.crumb === "sec"){    // раздел: сбросить направление и подраздел
+      curGrp = 0; curSub = ""; grpFilter = ""; shownLimit = PAGE; renderCat();
+    }
+    return;
+  }
+  // «показать ещё» / «показать все» — только дозаполняют активный список
+  if(e.target.closest("#moreBtn")){ shownLimit += PAGE; refillList(); return; }
+  if(e.target.closest("#moreAll")){ shownLimit = Infinity; refillList(); return; }
+  if(e.target.closest("#tileReset")){ curTile = HOME_TILE; curChild = null; grpFilter = ""; shownLimit = PAGE; renderTilesArea(); renderCat(); return; }
+  const sb = e.target.closest("[data-sec]");
+  if(sb){ curSec = +sb.dataset.sec; curGrp = 0; curSub = ""; grpFilter = ""; shownLimit = PAGE; renderCat(); return; }
+  const gb = e.target.closest("[data-grp]");
+  if(gb){ curGrp = +gb.dataset.grp; curSub = ""; grpFilter = ""; shownLimit = PAGE; renderCat(); scrollToResults("#catBody .grpTitle"); return; }
+  const ub = e.target.closest("[data-sub]");
+  if(ub){ curSub = ub.dataset.sub; shownLimit = PAGE; renderCat(); return; }
+});
+
+// ввод в фильтр (направления или подборки) — перезаполняем только список (поле сохраняет фокус)
+$("#catBody").addEventListener("input", e=>{
+  if(e.target.id === "gfilter"){
+    grpFilter = e.target.value;
+    shownLimit = PAGE;
+    refillList();
+  }
+});
+
+$("#catBody").addEventListener("change", e=>{
+  const cb = e.target.closest("input[type=checkbox][data-k]");
+  if(cb){
+    const [si,gi,ii] = cb.dataset.k.split("|").map(Number);
+    const sec = DATA[si], grp = sec.groups[gi], it = grp.items[ii];
+    if(cb.checked){
+      const qi = document.querySelector(`input[data-qk="${cb.dataset.k}"]`);
+      const n = qi ? Math.max(1, Math.min(999, parseInt(qi.value)||1)) : 1;
+      const rec = {
+        t:it.t, h:it.h, hSel:defHours(it.h, sec.key), d:it.d, ot:!!it.ot, cat:it.cat||"",
+        secKey:sec.key, secName:sec.name, grpName:grp.name, sub:it.sub||"", q:it.q||""
+      };
+      if(sec.key === "kons"){ rec.svc = newSvc(); rec.people = []; }   // услуга — без слушателей
+      else rec.people = Array.from({length:n}, newPerson);
+      picked.set(cb.dataset.k, rec);
+    } else picked.delete(cb.dataset.k);
+    cb.closest(".prog").classList.toggle("picked", cb.checked);
+    updCount();
+    return;
+  }
+  const qn = e.target.closest("input[data-qk]");
+  if(qn && picked.has(qn.dataset.qk)){
+    const v = picked.get(qn.dataset.qk);
+    const n = Math.max(1, Math.min(999, parseInt(qn.value)||1));
+    while(v.people.length < n) v.people.push(newPerson());
+    while(v.people.length > n) v.people.pop();
+  }
+});
+
+$("#viewSel").addEventListener("click", e=>{
+  const d = e.target.closest("[data-del]");
+  if(d){ picked.delete(d.dataset.del); updCount(); renderSel(); return; }
+  const rm = e.target.closest("[data-rm]");
+  if(rm){
+    const v = picked.get(rm.dataset.rm);
+    if(v && v.people.length > 1){ v.people.splice(+rm.dataset.ri, 1); renderSel(); }
+    else toast("В программе должен остаться хотя бы один слушатель");
+    return;
+  }
+  const ad = e.target.closest("[data-add]");
+  if(ad){ picked.get(ad.dataset.add).people.push(newPerson()); renderSel(); return; }
+  if(e.target.id === "dlw"){ downloadDocx(); return; }
+  if(e.target.id === "cp"){
+    navigator.clipboard.writeText(buildText())
+      .then(()=>toast("Скопировано — вставьте в письмо или мессенджер"))
+      .catch(()=>toast("Не удалось скопировать. Используйте «Скачать заявку»"));
+    return;
+  }
+  if(e.target.id === "pr"){ window.print(); return; }
+});
+
+$("#viewSel").addEventListener("change", e=>{
+  const rs = e.target.closest("select[data-rk]");
+  if(rs && picked.has(rs.dataset.rk)){
+    const pp = picked.get(rs.dataset.rk).people[+rs.dataset.ri2];
+    if(pp) pp.rank = rs.value;
+    saveDraft();
+    return;
+  }
+  const hs = e.target.closest("select[data-hk]");
+  if(hs && picked.has(hs.dataset.hk)){
+    picked.get(hs.dataset.hk).hSel = hs.value;
+    hs.classList.toggle("need", !hs.value);
+    const ph = hs.querySelector('option[value=""]');
+    if(ph && hs.value) ph.remove();
+    saveDraft();
+  }
+});
+$("#viewSel").addEventListener("click", e=>{
+  if(e.target.closest("#dsave")){ saveAsFile(); return; }
+  if(e.target.closest("#dclr")){
+    if(picked.size && !confirm("Убрать все выбранные программы и очистить поля? Отменить будет нельзя.")) return;
+    clearDraft(); return;
+  }
+});
+$("#viewSel").addEventListener("input", e=>{
+  const f = e.target;
+  const map = {oFull:"full", oShort:"short", oInn:"inn", oFio:"fio", oTel:"tel", oMail:"mail"};
+  if(map[f.id]){ ORG[map[f.id]] = f.value; saveDraft(); return; }
+
+  if(f.classList.contains("sf")){
+    const v = picked.get(f.dataset.sk); if(!v) return;
+    if(!v.svc) v.svc = newSvc();
+    v.svc[f.dataset.sf] = f.value;
+    // как только заполнили обязательное «рабочих мест» — снимаем подсветку
+    if(f.dataset.sf === "places" && String(f.value).trim()) f.classList.remove("need");
+    saveDraft();
+    return;
+  }
+
+  if(f.classList.contains("pf")){
+    const v = picked.get(f.dataset.pk); if(!v) return;
+    const p = v.people[+f.dataset.pi]; if(!p) return;
+    const fn = f.dataset.pf;
+
+    if(fn === "bd"){
+      const dg = f.value.replace(/\D/g,"").slice(0,8);
+      let v = dg;
+      if(dg.length > 4)      v = dg.slice(0,2)+"."+dg.slice(2,4)+"."+dg.slice(4);
+      else if(dg.length > 2) v = dg.slice(0,2)+"."+dg.slice(2);
+      if(/^[\d.]*$/.test(f.value) && v !== f.value) f.value = v;
+    }
+    if(fn === "snils"){
+      const dg = f.value.replace(/\D/g,"").slice(0,11);
+      let v = dg;
+      if(dg.length > 9)      v = dg.slice(0,3)+"-"+dg.slice(3,6)+"-"+dg.slice(6,9)+" "+dg.slice(9);
+      else if(dg.length > 6) v = dg.slice(0,3)+"-"+dg.slice(3,6)+"-"+dg.slice(6);
+      else if(dg.length > 3) v = dg.slice(0,3)+"-"+dg.slice(3);
+      if(v !== f.value) f.value = v;
+    }
+
+    p[fn] = f.value;
+    if(fn === "dat") p.datManual = true;
+
+    if(fn === "fio"){
+      // автоподстановка из реестра
+      const hit = registry().get(normFio(f.value));
+      if(hit){
+        ["bd","snils","post","edu","dat"].forEach(k=>{
+          if(!p[k] && hit[k]){
+            p[k] = hit[k];
+            const t = f.parentElement.querySelector(`[data-pf="${k}"][data-pi="${f.dataset.pi}"]`);
+            if(t) t.value = hit[k];
+          }
+        });
+      }
+      // автосклонение
+      if(v.ot && !p.datManual){
+        p.dat = toDative(f.value);
+        const t = f.parentElement.querySelector(`[data-pf="dat"][data-pi="${f.dataset.pi}"]`);
+        if(t) t.value = p.dat;
+      }
+    }
+    const u = $("#uniqN"); if(u) u.textContent = registry().size;
+    saveDraft();
+  }
+});
+
+const TABS = {cat:["#tabCat","#viewCat"], sel:["#tabSel","#viewSel"], help:["#tabHelp","#viewHelp"]};
+function showTab(which){
+  Object.keys(TABS).forEach(k=>{
+    const [t,v] = TABS[k];
+    $(t).classList.toggle("on", k===which);
+    $(v).style.display = (k===which) ? "" : "none";
+  });
+  if(which === "sel") renderSel();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("#tabCat").onclick  = ()=>showTab("cat");
+$("#tabSel").onclick  = ()=>showTab("sel");
+$("#tabHelp").onclick = ()=>showTab("help");
+document.addEventListener("click", e=>{
+  const g = e.target.closest("[data-goto]");
+  if(g) showTab(g.dataset.goto);
+});
+
+/* ============================================================
+   ТЕКСТОВЫЙ ЭКСПОРТ (кнопка «Скопировать»)
+   ============================================================ */
+function today(){
+  const d=new Date();
+  return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
+}
+function buildText(){
+  let s = "ЗАЯВКА НА ОБУЧЕНИЕ\nДата: " + today() + "\n" + "=".repeat(58) + "\n\n";
+  if(ORG.full)  s += "Организация:      " + ORG.full + "\n";
+  if(ORG.short) s += "Сокращённо:       " + ORG.short + "\n";
+  if(ORG.inn)   s += "ИНН:              " + ORG.inn + "\n";
+  if(ORG.fio)   s += "Контактное лицо:  " + ORG.fio + "\n";
+  if(ORG.tel)   s += "Телефон:          " + ORG.tel + "\n";
+  if(ORG.mail)  s += "E-mail:           " + ORG.mail + "\n";
+  s += "\n";
+  let n = 1;
+  const svc = [];
+  picked.forEach(v=>{
+    if(v.secKey === "kons"){ svc.push(v); return; }   // услуги — отдельным блоком ниже
+    s += "-".repeat(58) + "\n" + (n++) + ". " + v.t + "\n";
+    s += "   " + [v.cat && ("категория: "+v.cat), hOf(v) && ("часов: "+hOf(v)), v.grpName].filter(Boolean).join(" | ") + "\n";
+    v.people.forEach((p,i)=>{
+      const bits = [p.fio || "(ФИО не указано)"];
+      if(p.bd) bits.push("д.р. " + p.bd);
+      if(p.snils) bits.push("СНИЛС " + p.snils);
+      if(p.post) bits.push(p.post);
+      if(p.edu) bits.push(p.edu);
+      s += "     " + (i+1) + ") " + bits.join(", ") + "\n";
+    });
+  });
+  if(svc.length){
+    s += "\n" + "=".repeat(58) + "\nУСЛУГИ (просим рассчитать стоимость и сроки)\n" + "=".repeat(58) + "\n";
+    let m = 1;
+    svc.forEach(v=>{
+      const sv = v.svc || {};
+      s += "-".repeat(58) + "\n" + (m++) + ". " + v.t + "\n";
+      const bits = [];
+      if(sv.places) bits.push("рабочих мест: " + sv.places);
+      if(sv.sites)  bits.push("площадок: " + sv.sites);
+      if(sv.last)   bits.push("последний раз проводилась: " + sv.last);
+      if(bits.length) s += "   " + bits.join(" | ") + "\n";
+      if(sv.comment) s += "   комментарий: " + sv.comment + "\n";
+    });
+  }
+  s += "\n" + "=".repeat(58) + "\nДемо учебный центр\n" + MANAGER.full + "\n" + MANAGER.phone + " · " + MANAGER.email + "\n";
+  return s;
+}
+
+/* ============================================================
+   ГЕНЕРАЦИЯ .DOCX (без внешних библиотек)
+   ============================================================ */
+const CRC_T = (()=>{const t=new Uint32Array(256);
+  for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+
+function zipStore(files){
+  const enc = new TextEncoder();
+  const d = new Date();
+  const dTime = ((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)) & 0xFFFF;
+  const dDate = (((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate()) & 0xFFFF;
+  const chunks = [], central = [];
+  let off = 0;
+  files.forEach(f=>{
+    const nb = enc.encode(f.name);
+    const data = typeof f.data === "string" ? enc.encode(f.data) : f.data;
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + nb.length), lv = new DataView(lh.buffer);
+    lv.setUint32(0,0x04034b50,true); lv.setUint16(4,20,true); lv.setUint16(6,0x0800,true);
+    lv.setUint16(8,0,true); lv.setUint16(10,dTime,true); lv.setUint16(12,dDate,true);
+    lv.setUint32(14,crc,true); lv.setUint32(18,data.length,true); lv.setUint32(22,data.length,true);
+    lv.setUint16(26,nb.length,true); lv.setUint16(28,0,true);
+    lh.set(nb,30);
+    chunks.push(lh, data);
+
+    const ch = new Uint8Array(46 + nb.length), cv = new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true);
+    cv.setUint16(8,0x0800,true); cv.setUint16(10,0,true);
+    cv.setUint16(12,dTime,true); cv.setUint16(14,dDate,true);
+    cv.setUint32(16,crc,true); cv.setUint32(20,data.length,true); cv.setUint32(24,data.length,true);
+    cv.setUint16(28,nb.length,true); cv.setUint32(42,off,true);
+    ch.set(nb,46);
+    central.push(ch);
+    off += lh.length + data.length;
+  });
+  let cdSize = 0; central.forEach(c=>cdSize += c.length);
+  const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true);
+  ev.setUint16(8,files.length,true); ev.setUint16(10,files.length,true);
+  ev.setUint32(12,cdSize,true); ev.setUint32(16,off,true);
+  return new Blob([...chunks, ...central, eocd],
+    {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+
+const xe = s => String(s==null?"":s)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+const RPR = (sz, b) => `<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${b?"<w:b/>":""}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
+
+function P(text, o){
+  o = o || {};
+  const sz = o.sz || 22, jc = o.jc || "left";
+  const runs = String(text==null?"":text).split("\n")
+    .map(t=>`<w:r>${RPR(sz,o.b)}<w:t xml:space="preserve">${xe(t)}</w:t></w:r>`).join("<w:r><w:br/></w:r>");
+  return `<w:p><w:pPr><w:jc w:val="${jc}"/><w:spacing w:after="${o.after==null?60:o.after}" w:line="240" w:lineRule="auto"/></w:pPr>${runs}</w:p>`;
+}
+
+function TC(text, w, o){
+  o = o || {};
+  return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="center"/>` +
+    (o.shd?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shd}"/>`:"") +
+    `</w:tcPr>${P(text,{sz:o.sz||20,b:o.b,jc:o.jc||"left",after:0})}</w:tc>`;
+}
+
+function TABLE(widths, rows){
+  const total = widths.reduce((a,b)=>a+b,0);
+  const borders = ["top","left","bottom","right","insideH","insideV"]
+    .map(s=>`<w:${s} w:val="single" w:sz="6" w:space="0" w:color="000000"/>`).join("");
+  const grid = widths.map(w=>`<w:gridCol w:w="${w}"/>`).join("");
+  const body = rows.map((r,ri)=>{
+    const hdr = ri===0 ? `<w:trPr><w:tblHeader/></w:trPr>` : "";
+    return `<w:tr>${hdr}` + r.map((c,ci)=>TC(c, widths[ci], {
+      b: ri===0, jc: (ri===0||ci===0)?"center":"left", shd: ri===0?"EDF3F5":null
+    })).join("") + `</w:tr>`;
+  }).join("");
+  return `<w:tbl><w:tblPr><w:tblW w:w="${total}" w:type="dxa"/><w:tblBorders>${borders}</w:tblBorders>` +
+    `<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${body}</w:tbl>`;
+}
+
+const SECT_PORTRAIT  = `<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1134" w:right="851" w:bottom="1134" w:left="1134" w:header="425" w:footer="431" w:gutter="0"/></w:sectPr>`;
+const SECT_LANDSCAPE = `<w:sectPr><w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/><w:pgMar w:top="851" w:right="1134" w:bottom="709" w:left="1134" w:header="425" w:footer="431" w:gutter="0"/></w:sectPr>`;
+
+const SEC_TITLES = {
+  pp : ["Заявка на профессиональную переподготовку", "Программа профессиональной переподготовки",
+        "Просим оказать образовательные услуги по программе профессиональной переподготовки для следующих сотрудников нашей организации:"],
+  pk : ["Заявка на повышение квалификации", "Программа повышения квалификации",
+        "Просим оказать образовательные услуги по программе повышения квалификации для следующих сотрудников нашей организации:"],
+  pb : ["Заявка на обучение по промышленной безопасности", "Область промышленной безопасности",
+        "Просим оказать образовательные услуги по подготовке к проверке знаний в области промышленной безопасности для следующих сотрудников нашей организации:"],
+  rab: ["Заявка на профессиональное обучение", "Программа профессионального обучения",
+        "Просим оказать образовательные услуги по программе профессионального обучения для следующих сотрудников нашей организации:"],
+  ot : ["Заявка на обучение", "Программа обучения",
+        "Просим оказать образовательные услуги по программе обучения для следующих сотрудников нашей организации:"],
+  kons:["Заявка на оказание услуг", "Наименование услуги",
+        "Просим рассчитать стоимость и сроки оказания следующих услуг:"]
+};
+
+function headerBlock(){
+  return P("Директору",{jc:"right",after:0}) +
+         P("Демо учебный центр",{jc:"right",after:0}) +
+         P("Иванову И.И.",{jc:"right",after:120});
+}
+function footerBlock(){
+  return P("",{after:120}) +
+    P("Руководитель организации ________________________ (Ф.И.О.)",{b:true,after:0}) +
+    P("М.п.",{after:180}) +
+    P("Ответственный исполнитель:",{b:true,after:0}) +
+    P("ФИО: " + (ORG.fio||""),{after:0}) +
+    P("Тел: " + (ORG.tel||""),{after:0}) +
+    P("e-mail: " + (ORG.mail||""),{after:0});
+}
+
+function buildDocumentXml(){
+  const plain = [], ot = [], rab = [], kons = [];
+  picked.forEach(v => {
+    if(v.secKey === "kons") kons.push(v);   // услуги — отдельным блоком
+    else if(v.ot) ot.push(v);
+    else if(v.secKey === "rab") rab.push(v);
+    else plain.push(v);
+  });
+
+  let body = "";
+  const blocks = [];
+
+  // ----- обычные программы, по разделам -----
+  const bySec = new Map();
+  plain.forEach(v=>{
+    if(!bySec.has(v.secKey)) bySec.set(v.secKey, []);
+    bySec.get(v.secKey).push(v);
+  });
+
+  bySec.forEach((list, secKey)=>{
+    const [title, colProg, intro] = SEC_TITLES[secKey] || SEC_TITLES.pk;
+    const W = [400, 2000, 1100, 1300, 3000, 700, 1755];
+    const rows = [["№","Ф.И.О.","Дата рождения","СНИЛС",colProg,"Кол-во ак. часов","ОБРАЗОВАНИЕ, квалификация по диплому"]];
+    let n = 1;
+    list.forEach(v => v.people.forEach(p=>{
+      rows.push([String(n++)+".", p.fio||"", p.bd||"", p.snils||"", v.t, hOf(v), p.edu||""]);
+    }));
+    let s = headerBlock() +
+      P(title,{jc:"center",b:true,sz:24,after:160}) +
+      P("Организация: " + (ORG.full||ORG.short||"____________________") +
+        (ORG.inn?("    ИНН: "+ORG.inn):""),{after:100}) +
+      P(intro,{jc:"both",after:160}) +
+      TABLE(W, rows) + footerBlock();
+    blocks.push({xml:s, land:false});
+  });
+
+  // ----- охрана труда -----
+  if(ot.length){
+    const W = [400, 900, 2900, 700, 1400, 1400, 1400, 1500, 1000, 950, 1022];
+    const rows = [["№","Вид услуги","Наименование программы обучения","Срок обучения, кол-во часов",
+      "Ф.И.О.","Ф.И.О. Дательный падеж (КОМУ?)","Должность","Место работы (сокращенное наименование!)",
+      "ИНН организации или ИП, направивших работника на обучение по охране труда","Дата рождения","СНИЛС"]];
+    let n = 1;
+    ot.forEach(v => v.people.forEach(p=>{
+      rows.push([String(n++)+".", "Обучение по охране труда", v.t, hOf(v),
+        p.fio||"", p.dat || toDative(p.fio||""), p.post||"",
+        ORG.short||ORG.full||"", ORG.inn||"", p.bd||"", p.snils||""]);
+    }));
+    const s = P("Заявка на обучение по охране труда (ОТ / ОППП / СИЗ)",{jc:"center",b:true,sz:24,after:160}) +
+      TABLE(W, rows) + footerBlock();
+    blocks.push({xml:s, land:true});
+  }
+
+  // ----- рабочие профессии -----
+  if(rab.length){
+    const W = [400, 2400, 2700, 1600, 1400, 1500, 2600, 900];
+    const rows = [["№","Ф.И.О. слушателя","ДАТЕЛЬНЫЙ ПАДЕЖ (КОМУ?)","Образование","СНИЛС",
+                   "Дата рождения (полностью)","Требуемая профессия","Разряд"]];
+    let n = 1;
+    rab.forEach(v => v.people.forEach(p=>{
+      const r = rankOf(v,p);
+      rows.push([String(n++)+".", p.fio||"", p.dat || toDative(p.fio||""), p.edu||"",
+                 p.snils||"", p.bd||"", v.t, r ? (r + " разряд") : ""]);
+    }));
+    const s = headerBlock() +
+      P("Заявка на оказание образовательных услуг",{jc:"center",b:true,sz:24,after:160}) +
+      P("Прошу оказать образовательные услуги, в соответствии с заявкой на профессиональное обучение:",
+        {jc:"both",after:160}) +
+      TABLE(W, rows) +
+      P("",{after:200}) +
+      P("Слушатель __________________   (Ф.И.О.)",{after:0}) +
+      P("                     (подпись)                              (расшифровка)",{sz:18,after:0});
+    blocks.push({xml:s, land:true});
+  }
+
+  // ----- консультационные услуги (kons) — отдельный блок, альбомная ориентация -----
+  if(kons.length){
+    const [title,, intro] = SEC_TITLES.kons;
+    const W = [600, 3800, 1400, 1300, 2400, 4072];   // сумма ≈ ширина альбомной страницы
+    const rows = [["№","Наименование услуги","Рабочих мест","Площадок","Последний раз проводилась","Комментарий"]];
+    let n = 1;
+    kons.forEach(v=>{
+      const sv = v.svc || {};
+      // пустое поле — пустая ячейка, без прочерков
+      rows.push([String(n++)+".", v.t, sv.places||"", sv.sites||"", sv.last||"", sv.comment||""]);
+    });
+    const s = P(title,{jc:"center",b:true,sz:24,after:160}) +
+      P(intro,{jc:"both",after:160}) +
+      P("Организация: " + (ORG.full||ORG.short||"____________________") +
+        (ORG.inn?("    ИНН: "+ORG.inn):""),{after:160}) +
+      TABLE(W, rows) +
+      P("",{after:160}) +
+      P("Контактное лицо: " + (ORG.fio||"____________________") +
+        "        Телефон: " + (ORG.tel||"____________________"),{after:0});
+    blocks.push({xml:s, land:true});
+  }
+
+  blocks.forEach((b,i)=>{
+    body += b.xml;
+    if(i < blocks.length-1){
+      // закрываем секцию — задаёт ориентацию текущей части и делает разрыв страницы
+      body += `<w:p><w:pPr>${b.land?SECT_LANDSCAPE:SECT_PORTRAIT}</w:pPr></w:p>`;
+    }
+  });
+  const last = blocks.length ? blocks[blocks.length-1] : {land:false};
+  body += (last.land ? SECT_LANDSCAPE : SECT_PORTRAIT);
+
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}</w:body></w:document>`;
+}
+
+function downloadDocx(){
+  if(!picked.size){ toast("Сначала выберите программы"); return; }
+
+  // проверка обязательного поля услуг: количество рабочих мест (>= 1).
+  // подсветка — тем же классом .need, что и у других незаполненных обязательных полей.
+  let firstBadSvc = null;
+  picked.forEach((v,k)=>{
+    if(v.secKey !== "kons") return;
+    const n = parseInt(String(v.svc && v.svc.places || "").trim(), 10);
+    if(!(n >= 1)){
+      const fld = document.querySelector(`.sf[data-sk="${k}"][data-sf="places"]`);
+      if(fld) fld.classList.add("need");
+      if(!firstBadSvc) firstBadSvc = {t:v.t, fld};
+    }
+  });
+  if(firstBadSvc){
+    if(firstBadSvc.fld) firstBadSvc.fld.focus();
+    toast(`Укажите количество рабочих мест для услуги «${firstBadSvc.t}»`);
+    return;
+  }
+
+  let noFio = 0;
+  picked.forEach(v=>{ if(v.secKey==="kons") return; (v.people||[]).forEach(p=>{ if(!String(p.fio||"").trim()) noFio++; }); });
+
+  const CT = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>`;
+  const RELS = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+  const DRELS = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+  const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="ru-RU"/></w:rPr></w:rPrDefault>
+<w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
+</w:styles>`;
+
+  const blob = zipStore([
+    {name:"[Content_Types].xml", data:CT},
+    {name:"_rels/.rels", data:RELS},
+    {name:"word/_rels/document.xml.rels", data:DRELS},
+    {name:"word/styles.xml", data:STYLES},
+    {name:"word/document.xml", data:buildDocumentXml()}
+  ]);
+
+  const org = (ORG.short||ORG.full||"").replace(/[\\/:*?"<>|]/g,"").trim().slice(0,40);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Заявка_на_обучение" + (org?("_"+org):"") + "_" + today().replace(/\./g,"-") + ".docx";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  toast(noFio ? `Файл сохранён. Внимание: строк без Ф.И.О. — ${noFio}` : "Заявка сохранена в Word");
+}
+
+catOpen = false; syncCatToggle();            // старт всегда со свёрнутой навигацией по разделам
+curTile = HOME_TILE; curChild = null;         // и с раскрытой домашней плиткой «Обязательно…» (состояние по умолчанию, не сохранённое)
+renderTilesArea(); renderCat(); updCount();
+
+// первый заход: нет черновика и нет отметки о прошлом визите → открыть «Инструкцию».
+// localStorage недоступен → seenBefore()=false → тоже покажем инструкцию (безопасный вариант).
+if(!draftLoaded && !seenBefore()){
+  showTab("help");
+  markSeen();
+}
+
+/* строка охвата (блок А): числа считаем из DATA при загрузке */
+(function(){
+  const el = $("#reach");
+  if(!el) return;
+  const progs  = DATA.reduce((a,s)=> a + s.groups.reduce((b,g)=> b + g.items.length, 0), 0);
+  const groups = DATA.reduce((a,s)=> a + s.groups.length, 0);
+  const progRounded = Math.floor(progs / 100) * 100;           // вниз до сотни
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");  // пробел-разделитель разрядов
+  // склонение: у программ — по округлённому числу (оно и показывается), у направлений — по факту
+  const progWord = plural(progRounded, ["программа","программы","программ"]);
+  const grpWord  = plural(groups, ["направление","направления","направлений"]);
+  el.textContent = `${fmt(progRounded)} ${progWord} · ${groups} ${grpWord} · дистанционно по всей России · документы установленного образца`;
+})();
+
+/* Компактная шапка при прокрутке.
+   Гистерезис по позиции (без определения направления):
+     > 260px — компактная;  < 90px — развёрнутая;  между — состояние не меняется.
+   Разрыв 170px больше, чем изменение высоты шапки при сворачивании (~150px),
+   поэтому самоподдерживающееся колебание невозможно.
+   Обработчик через requestAnimationFrame, чтобы не тормозить на длинных списках. */
+(function(){
+  const header = document.querySelector("header");
+  let ticking = false, lockUntil = 0;
+  function update(){
+    ticking = false;
+    const now = (window.performance && performance.now) ? performance.now() : Date.now();
+    if(now < lockUntil) return;                       // блокировка после смены состояния
+    const y = window.pageYOffset;
+    const compact = header.classList.contains("compact");
+    if(y > 260 && !compact){
+      header.classList.add("compact");
+      lockUntil = now + 260;                          // перекрывает анимацию (0.18s) и скачки позиции
+    } else if(y < 90 && compact){
+      header.classList.remove("compact");
+      lockUntil = now + 260;
+    }
+  }
+  window.addEventListener("scroll", ()=>{
+    if(!ticking){ requestAnimationFrame(update); ticking = true; }
+  }, {passive:true});
+})();
+
+/* Плавающая кнопка «Наверх»: видна при прокрутке > 600px; только скроллит, состояние не сбрасывает. */
+(function(){
+  const btn = $("#toTop");
+  if(!btn) return;
+  let ticking = false;
+  function upd(){ ticking = false; btn.classList.toggle("show", window.pageYOffset > 600); }
+  window.addEventListener("scroll", ()=>{
+    if(!ticking){ requestAnimationFrame(upd); ticking = true; }
+  }, {passive:true});
+  btn.addEventListener("click", ()=>{
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top:0, behavior: reduce ? "auto" : "smooth" });
+  });
+})();
+
+</script>
+</body>
+</html>
